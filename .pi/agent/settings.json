@@ -2,18 +2,18 @@
   "lastChangelogVersion": "1.7.0",
   "defaultProvider": "cliproxy",
   "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "high",
   "subagents": {
     "agentOverrides": {
       "context-builder": {
         "model": "gpt-6-luna"
       },
       "delegate": {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.2-sol",
         "disabled": true
       },
       "oracle": {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.2-astra",
         "thinking": "high"
       },
       "planner": {
@@ -25,7 +25,7 @@
         "disabled": true
       },
       "reviewer": {
-        "model": "copilot/gpt-6-astra",
+        "model": "copilot/gpt-6.2-astra",
         "thinking": "medium"
       },
       "scout": {
