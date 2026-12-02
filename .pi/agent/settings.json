@@ -1,6 +1,6 @@
 {
-  "lastChangelogVersion": "1.6.0",
-  "defaultProvider": "cliproxyapi",
+  "lastChangelogVersion": "1.7.0",
+  "defaultProvider": "cliproxy",
   "defaultModel": "gpt-6.2-sol",
   "defaultThinkingLevel": "medium",
   "subagents": {
@@ -85,7 +85,7 @@
       "safeMode": true,
       "animation": "shimmer",
       "generated": {
-        "model": "openai-codex/gpt-5.3-codex-spark",
+        "model": "zai/glm-5.3-flash",
         "prompt": "Generate a 2-4 word \"{theme}\" themed loading message ending in \"...\".\n\nTask: {task}\n\nBe creative, funny, sarcastic, and unexpected. Avoid obvious/clichéd phrases for this theme.\nRelevant catchphrases, quotes, and themes should be incorporated into the message.\nThe message should hint at the task using theme vocabulary. modify catchphrase, quotes, and themes as needed.\n{exclude}\nOutput only the message, nothing else.",
         "refreshInterval": 30
       }
@@ -108,8 +108,8 @@
   "extensions": [],
   "steeringMode": "all",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.4.12",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
     "{\"source\":\"npm:@bumpyclock/pi-statusbar\",\"scope\":\"user\"}": "0.1.2",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
 }
