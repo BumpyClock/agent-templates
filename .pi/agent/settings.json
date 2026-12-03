@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.7.0",
-  "defaultProvider": "cliproxy",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultProvider": "cliproxyapi",
+  "defaultModel": "zai/GLM-5.4",
   "defaultThinkingLevel": "high",
   "subagents": {
     "agentOverrides": {
