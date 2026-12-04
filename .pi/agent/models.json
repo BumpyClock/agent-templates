@@ -1,5 +1,11 @@
 {
   "providers": {
+    "google": {
+      "apiKey": "$PI_GOOGLE_DISABLED"
+    },
+    "openai": {
+      "apiKey": "$PI_OPENAI_DISABLED"
+    },
     "cliproxyapi": {
       "modelOverrides": {
         "gpt-6.1-sol": {
