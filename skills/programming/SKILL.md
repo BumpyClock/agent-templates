@@ -21,8 +21,8 @@ Use project constraints and established context. Scale planning, exploration, an
 - Make states, ownership, and dependencies explicit. Use types and data structures to prevent relevant invalid states. Validate untrusted input once at the boundary that owns it and pass typed values inward; do not recheck values that a schema, constructor, or internal type already guarantees. Enforce authorization and mutable-state invariants where they can change.
 - For stateful or asynchronous changes, examine authoritative state, ordering, partial failure, retries, cancellation, cleanup, and resource bounds where relevant. Make failures observable; recover only when the resulting behavior remains valid.
 - Refactor in behavior-preserving steps. Capture uncertain existing behavior before changing it. Migrate controlled callers coherently; preserve external and stored-data contracts unless their migration is authorized. Give necessary compatibility bridges a removal condition.
-- Explain non-obvious intent, constraints, or tradeoffs in comments. Preserve useful contract documentation, safety notes, licenses, and directives; remove comments that merely restate code.
-- Reason from first principles. Open a [principle](#principles) when its trigger matches the decision at hand.
+- Explain non-obvious intent, constraints, or tradeoffs in comments. Preserve existing useful contract documentation, safety notes, licenses, and directives; remove comments that merely restate code.when done run `no-comments` skill and `simplify` ski
+- Reason from first principles. Read the relevant principle-* skill [principle](#principles) when its trigger matches the decision at hand.
 - Do not chase edge cases that are unlikely or impossible in practice, such as a theoretical race or security scenario. Each guard for one widens the scope and invites the next. Prefer a design that makes the path impossible. Otherwise leave the guard out and note the case in the final report: what could go wrong, how likely it is, and what the guard would cost, in plain words. A case that the affected contract or a reference names as expected is in scope; handle it.
 
 ## Verify and finish
