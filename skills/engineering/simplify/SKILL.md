@@ -1,15 +1,27 @@
 ---
 name: simplify
-description: review the current changes and simplify the code where possible.
+description: Review the current diff and remove unnecessary complexity for net less code.
 disable-model-invocation: true
 ---
 
-Think from first principles about what we're trying to achieve here. Interrogate what you built before calling it done:
+# Simplify
 
-1. is anything here unnecessary, overly complicated, or based on weak assumptions? Challenge them.
-2. What can be deleted entirely?
-3. What can be simplified now that unnecessary pieces are gone?
+Review the current diff from first principles and look for simplifications that result in net less code.
 
-Then make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.
+## Pass order
 
-It might be done too - you dont HAVE to go and make changes. if its good, leave it alone
+1. Challenge anything unnecessary, overly complicated, or built on weak assumptions.
+2. Delete what is not needed before reshaping what remains.
+3. Simplify the remaining code once dead weight is gone.
+
+Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.
+
+## What to cut
+
+- **Overdefensive validations.** Remove checks already asserted upstream, or checks that can fail with an acceptable downstream error instead. Keep checks at trust boundaries and real invariants.
+- **Over-generalized functions and one-time helpers.** Inline small single-use helpers and trim speculative parameters or branches. Keep a helper only when it isolates real complexity or avoids meaningful duplication.
+- **Redundant or low-value tests.** Delete tests that duplicate coverage or do not guard meaningful behavior.
+
+## Completion
+
+Apply worthwhile simplifications while preserving intended behavior. If no simplification is worthwhile, leave the code unchanged and say so.
