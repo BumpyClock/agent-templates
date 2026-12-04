@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sync Config Repos"
+  short_description: "Update agent-templates, dotfiles, and submodules from remote"
+  default_prompt: "Use $sync-config-repos to update ~/Projects/agent-templates, ~/Projects/dotfiles, and their git submodules from remote, resolving safe conflicts and reporting blockers."
+policy:
+  allow_implicit_invocation: false
