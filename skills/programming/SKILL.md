@@ -5,47 +5,48 @@ description: "Implement, debug, refactor, or review code with scoped changes and
 
 # Programming
 
-Use project constraints and established context. Scale planning, exploration, and verification to uncertainty and the consequences of being wrong.
+Keep review-only requests read-only. For diagnosis, gather evidence within scope and stop at findings unless a fix is requested. For implementation, carry the requested behavior through integration and verification.
+
+Scale exploration and verification to uncertainty and the consequences of being wrong.
 
 ## Establish the contract
 
-- Identify the requested outcome, affected consumers, invariants, compatibility requirements, and evidence of completion. Inspect the relevant owners, callers, and checks; reuse facts already established.
-- For defects, reproduce or characterize the failure, test a discriminating hypothesis, and fix the responsible layer. When reproduction is unavailable, distinguish the suspected cause from what the evidence establishes.
+- Identify affected consumers, required behavior, compatibility constraints, and what would demonstrate success. Inspect the relevant owners, callers, and checks.
+- For defects, reproduce or characterize the failure. Choose an observation that distinguishes plausible causes. Separate confirmed causes from hypotheses.
 
-## Keep the design coherent
+## Design and implementation
 
-- Make the smallest complete change that leaves the affected design coherent. Prefer existing owners and idioms. Avoid unrelated cleanup, parallel mechanisms, and capabilities built for hypothetical needs.
-- Reduce what maintainers must understand and coordinate. Judge abstractions by the complexity they hide or invariants they enforce, not caller counts or function length. Keep single-use logic inline unless a helper hides a complex boundary or its name makes the caller clearer.
-- Give each business rule one authoritative owner. Share code when consumers represent the same concept and should change together; similar syntax alone is insufficient.
-- Encode recurring, important invariants in types, constraints, lints, or tests when enforcement is more reliable than reminders.
-- Make states, ownership, and dependencies explicit. Use types and data structures to prevent relevant invalid states. Validate untrusted input once at the boundary that owns it and pass typed values inward; do not recheck values that a schema, constructor, or internal type already guarantees. Enforce authorization and mutable-state invariants where they can change.
-- For stateful or asynchronous changes, examine authoritative state, ordering, partial failure, retries, cancellation, cleanup, and resource bounds where relevant. Make failures observable; recover only when the resulting behavior remains valid.
-- Refactor in behavior-preserving steps. Capture uncertain existing behavior before changing it. Migrate controlled callers coherently; preserve external and stored-data contracts unless their migration is authorized. Give necessary compatibility bridges a removal condition.
-- Explain non-obvious intent, constraints, or tradeoffs in comments. Preserve existing useful contract documentation, safety notes, licenses, and directives; remove comments that merely restate code.when done run `no-comments` skill and `simplify` ski
-- Reason from first principles.
-- Do not chase edge cases that are unlikely or impossible in practice, such as a theoretical race or security scenario. Each guard for one widens the scope and invites the next. Prefer a design that makes the path impossible. Otherwise leave the guard out and note the case in the final report: what could go wrong, how likely it is, and what the guard would cost, in plain words. A case that the affected contract or a reference names as expected is in scope; handle it.
+- Make the smallest complete change that leaves the design coherent. Follow project conventions. Avoid unrelated cleanup and speculative features. Fix defects at the responsible layer.
+- Give each business rule one owner. Share code when consumers represent the same concept and should change together, not merely when their code looks similar.
+- Use types, constraints, or executable checks to prevent invalid states. Validate untrusted input at its boundary. Trust established guarantees, but enforce authorization and mutable invariants where they can change.
+- Address credible failures in proportion to likelihood and impact. For stateful or asynchronous work, consider ordering, partial failure, retries, cancellation, cleanup, and resource limits. Make failures observable. Recover only when the result remains valid.
+- Before refactoring, capture existing behavior where it is uncertain. Migrate controlled callers in behavior-preserving steps. Preserve external and stored-data contracts unless their migration is authorized. Give compatibility bridges a removal condition.
 
-## Verify and finish
+## Code clarity and comments
 
-- Choose the smallest reliable checks covering the changed contract and material risks. Check the actual result, not a proxy such as a file timestamp or an agent's report. Use integration or end-to-end checks when correctness spans boundaries. Respect required project gates and reuse valid evidence.
-- Test outcomes, failures, and invariants with expectations independent of the implementation. A plausible behavioral defect should fail the relevant check; a behavior-preserving internal rewrite should normally pass.
-- Add durable tests for meaningful regression risk or coverage gaps. Keep temporary probes temporary. Repeat or broaden verification only when changes, failures, unresolved risk, or required gates justify it.
-- For performance work, measure a representative baseline and compare equivalent workloads after the change. Preserve correctness; bound claims to what was measured.
-- Reuse existing diagnostics. Retain only useful, low-noise instrumentation. Update affected contracts and documentation when the change makes them inaccurate.
-- Complete implementation, integration, and necessary verification within the authorized scope. Review-only requests end with findings. Report the result, consequential decisions, verification, and unresolved limits.
-- When options are otherwise equal, choose the one that serves the user experience, developer experience, and agent experience together.
+Judge abstractions by the complexity they hide and the invariants they enforce. Prefer clear names and structure. Comment non-obvious constraints, intent, and tradeoffs. Preserve useful contract documentation, safety notes, licenses, and directives.
+
+## Testing & validation
+
+- Choose the smallest reliable checks covering the changed contract and material risks. Verify the actual result, not a proxy such as a timestamp or an agent's report. Respect required project checks.
+- Test observable behavior with expectations independent of the implementation. Add durable tests for meaningful regression risks or coverage gaps.
+- Use integration or end-to-end checks when correctness spans boundaries. Broaden verification when changes, failures, or unresolved risks warrant it.
+- For performance changes, compare equivalent workloads against a representative baseline. Preserve correctness and limit claims to what you measured.
+- Remove your temporary probes. Update documentation when the change makes it inaccurate.
 
 ## Conditional references
 
-Open references only when their specific guidance is needed. They provide task detail; they do not make every change require a separate workflow or design contest.
+Open a reference only when its specific guidance is needed.
 
 | Need | Reference |
 | --- | --- |
-| Unresolved design, diagnosis, reliability, testing, measurement, or delegation decision | [Principles](../pstack/principles/SKILL.md) |
-| Requested refactor or structural migration | [Refactoring](references/refactoring/clean-refactoring.md) |
-| Unresolved module ownership or interface decision | [Module design](../pstack/principles/references/module-design.md) |
+| Repeated failures or uncertainty about state ownership, retries, testing, measurement, or delegation | [Principles](../pstack/principles/SKILL.md) |
+| Module ownership or interface design | [Module design](../pstack/principles/references/module-design.md) |
+| Behavior-preserving refactor or structural migration | [Refactoring](references/refactoring/clean-refactoring.md) |
 | Error handling, fallback, or retry review | [Silent failures](references/error-handling/silent-failures.md) |
-| Performance investigation | [Performance](references/performance/perf-issue.md); [live process](references/performance/runtime-forensics.md); [capture analysis](references/performance/trace-forensics.md), as applicable |
-| Platform-specific work | [Apple](references/apple/guide.md), [WinUI](references/winui/guide.md), [GPUI](references/gpui/guide.md), or [TypeScript contracts](references/languages/typescript-patterns.md) |
+| Fixing a measured performance problem | [Performance](references/performance/perf-issue.md) |
+| Diagnosing a live process | [Runtime forensics](references/performance/runtime-forensics.md) |
+| Analyzing a supplied profile, trace, or dump | [Trace forensics](references/performance/trace-forensics.md) |
+| Language or framework guidance | [Apple](references/apple/guide.md), [WinUI](references/winui/guide.md), [GPUI](references/gpui/guide.md), or [TypeScript contracts](references/languages/typescript-patterns.md) |
 | Apple builds, concurrency, performance, simulators, or distribution | [iOS and macOS Development](../ios-macos-development/SKILL.md) |
 | Persistent telemetry changes | [Telemetry](../engineering/telemetry/SKILL.md) |
