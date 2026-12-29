@@ -1,40 +1,29 @@
 # Resolve a performance issue
 
-Use this workflow for an authorized correction to a measured performance problem.
+Use for an authorized correction to a measured performance problem.
 For diagnosis without a fix, use [runtime forensics](runtime-forensics.md) or [trace forensics](trace-forensics.md).
 
-## Workflow
+## What counts as an improvement
 
-1. Define the user-relevant metric and a representative workload.
-   Choose a decision criterion before the edit, such as a latency target or a material reduction above measurement noise.
-   Bound the investigation to that metric and workload.
-   This step ends with a metric, workload, and decision criterion.
-2. Measure the baseline with relevant existing tools.
-   Record what a rerun needs: the revision, build configuration, measurement command, and input data.
-   Record any condition that can differ between runs, such as hardware, concurrency, warmup, or cache state.
-   When noise matters, repeat measurements under comparable conditions.
-   Report the run count, central estimate, and dispersion.
-   This step ends with a reproducible baseline or an explicit measurement blocker.
-3. Explain the dominant cost with source evidence and a relevant profile, trace, or query plan.
-   Distinguish plausible mechanisms.
-   Select a strategy below only when the evidence supports its signal.
-   This step ends with a supported mechanism and a prediction that a focused change can test.
-4. Apply the smallest authorized change that addresses the supported mechanism.
-   Check semantic correctness independently of the speed measurement.
-   Select coverage for the affected contract.
-   Preserve output, error behavior, and required side effects unless the task explicitly changes those contracts.
-   This step ends with correctness evidence for the changed behavior.
-5. Measure the changed revision under the baseline conditions.
-   Keep unrelated revisions, workload changes, and environment changes outside the comparison.
-   When drift or noise affects the comparison, repeat matched trials or alternate baseline and changed runs.
-   Report both measurements, the absolute delta, dispersion, run counts, and artifact locations.
-   Limit the completion claim to the measured workload and decision criterion.
-   This step ends with an improvement, no demonstrated improvement, or an inconclusive result against the decision criterion.
+Establish the baseline and define success before editing. Use a metric users care about and a representative workload.
+For example, the target might be a latency limit or a reduction larger than measurement noise.
 
-## Select a strategy from the signal
+The change should address the dominant cost. Connect the relevant code to evidence from a profile, trace, or query plan.
+Explain what distinguishes the likely cause from alternatives and what measurable effect the change should have.
+Keep the fix within scope. Verify output, error behavior, and required side effects independently of timing.
 
-Choose the family that explains the measured cost.
-These families are alternatives, not a checklist.
+## Comparable measurements
+
+Make the baseline and changed result reproducible. Include the revisions, build configuration, command, and inputs.
+Match relevant conditions such as hardware, concurrency, warmup, and cache state. Exclude unrelated changes.
+When noise or drift matters, repeat matched trials or alternate baseline and changed runs.
+
+Report both measurements, the absolute difference, and where to find the evidence.
+For repeated trials, include run counts, central estimates, and dispersion.
+State whether the result met the criterion, fell short, or was inconclusive.
+Without a reliable baseline, explain the limitation instead of claiming a speedup.
+
+## Options by measured cause
 
 - Eliminate unnecessary work when source and contract evidence show that no required behavior depends on it.
   A profile locates cost but cannot establish that work is unnecessary.
@@ -69,6 +58,5 @@ Treat a microbenchmark gain as evidence for that operation, not automatically fo
 Distinguish the observed delta from the evidence that supports a causal mechanism.
 When conditions differ or the signal remains within noise, report the comparison as inconclusive.
 
-Stop at the decision criterion or an evidence blocker.
-For an unsupported attempt, reassess the mechanism before another edit.
-Keep commits, pull requests, and broader optimization work outside this workflow unless separately authorized.
+If the observed effect contradicts the prediction, reassess the cause before another edit.
+The requested target bounds the work. Broader optimization, commits, and pull requests need separate authorization.

@@ -1,37 +1,21 @@
 # Diagnose a supplied capture
 
-Use this workflow for a supplied CPU profile, event trace, thread dump, or heap snapshot.
-Live-process access is not a prerequisite.
-The deliverable is a cited diagnosis within the capture's limits.
+Explain the reported symptom using the supplied CPU profile, event trace, thread dump, or heap snapshot.
+The diagnosis should stand on the capture alone, without requiring live access.
 
-## Workflow
+## Evidence for the diagnosis
 
-1. Preserve the original capture unchanged.
-   Identify its format, producer version, capture interval, workload, build, and source revision where available.
-   Record clock units, sample or event semantics, symbol availability, truncation, and missing metadata.
-   Keep derived files separate from the original.
-   This step ends with a capture inventory and explicit unknowns.
-2. Open the capture with an existing native profiler or format-aware parser.
-   Check units, sample weights, event boundaries, and dropped-data indicators before aggregation.
-   Use SQL only when its queries help answer the question.
-   For a transformation, preserve source identifiers.
-   Validate transformed record counts and aggregate totals against the native interpretation.
-   This step ends with an interpretable capture or a named format limitation.
-3. Extract the observations that address the reported symptom.
-   Follow the relevant hot stacks, waits, event intervals, or heap retainer paths.
-   Apply the metric-specific cautions below.
-   Cite timestamps, thread identifiers, stack paths, object identifiers, or query definitions that locate the evidence.
-   This step ends with reproducible observations, separate from causal hypotheses.
-4. Relate the observations to source and comparable captures when available.
-   Match symbols and source maps to the captured build.
-   For paired captures, compare equivalent workloads, environments, capture settings, durations, and metric definitions.
-   Record the revision difference and any other changed conditions.
-   This step ends with supported attribution or an explicit attribution limit.
-5. Report the artifact, relevant observations, source evidence, and strongest supported explanation.
-   Separate measured facts, causal hypotheses, and unresolved alternatives.
-   State whether a matched comparison exists and what that comparison establishes.
-   Limit each claim to evidence the capture supports.
-   This step ends with a cited report, not a fix.
+Preserve the original unchanged and keep derived files separate.
+Identify the format, producer version, interval, workload, build, and revision where available.
+Use a native profiler or format-aware parser to establish clock units, sample weights, event boundaries, and missing data before aggregation.
+For transformed data, preserve source identifiers and check record counts and totals against the native interpretation.
+
+Make each material observation traceable to the capture. Cite relevant timestamps, thread IDs, stack paths, object IDs, or queries.
+Match symbols and source maps to the captured build. Explain how missing metadata or truncation limits the diagnosis.
+
+For comparisons, identify the revision difference and any other changed conditions.
+Check that workloads, environments, capture settings, durations, and metric definitions support the comparison.
+Report what the evidence establishes, which explanation it favors, and what remains unresolved.
 
 ## Interpret the metric
 
