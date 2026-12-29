@@ -1,25 +1,18 @@
-# Clean Refactoring
+# Clean refactoring
 
-Use when the user asked for a refactor, or when the requested change cannot land coherently without consolidating an owner, adapter, or parallel path.
-For duplication that the change does not depend on, leave the code and list it in the report.
+Refactor when requested or when the requested change needs one clear owner for a concept.
+Leave unrelated duplication alone. Treat bug fixes and new behavior as separate scope.
 
-Core rule: refactoring replaces the old shape with the simpler shape the codebase would want today. It should leave one concept with one clear owner and clear consumers.
+## Behavior and ownership
 
-## Workflow
+The simpler design should preserve outputs, errors, side effects, and required compatibility.
+Capture uncertain behavior before structural edits. Verify it through affected consumers, including configuration and string-based references.
+Migrate callers in units that preserve behavior. Account for stale references and any retained compatibility bridge.
 
-1. Establish the behavior contract and relevant evidence before structural edits. Include outputs, errors, side effects, and required compatibility.
-2. Identify the concept, current owners, and consumers. Include configuration, documentation, and string-based references where they can affect behavior.
-3. Choose the target owner and representation.
-4. Move consumers in coherent behavior-preserving units.
-5. Assess the result through affected consumers against the behavior contract. Account for stale references and any retained bridge.
+## Design tradeoffs
 
-For a discovered defect or new behavior, separate that work from the refactor contract.
-
-## Rules
-
-- Do not let sunk cost decide architecture. Size the refactor by end-state quality, behavior risk, and reviewability, not by how much old code exists.
-- Search before building a new mechanism. Reuse, consolidate near-duplicates inside the refactor contract, extract shared core, or build new deliberately after seeing what exists.
-- Prefer one shared primitive over duplicate adapters when their semantics match.
+- Size the refactor by the expected simplification, behavior risk, and reviewability.
+- Reuse an existing owner when its semantics match. Similar syntax alone does not justify a shared abstraction.
 - Do not preserve dev-only compatibility by default. Unshipped scaffolding should move to the clean contract immediately.
 - Preserve required public API, CLI, configuration, and stored-data compatibility unless the authorized migration replaces that contract.
 - Reuse owned values in consumers and consistency checks. Preserve independent expectations for computational and external contracts in tests.
@@ -28,7 +21,6 @@ For a discovered defect or new behavior, separate that work from the refactor co
 - Assess existing coverage before a refactor. Add tests only for material gaps and when justified.
 - For a large reshape, compare old and new outputs on representative inputs when existing checks leave equivalence uncertain.
 - Update docs/specs with the new invariant and owner, not a mechanical file list.
-- If scope widens into unrelated behavior, slice it: land the shared contract first, then port consumers in reviewable passes.
 
 ## Smells
 

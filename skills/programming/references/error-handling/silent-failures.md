@@ -2,46 +2,14 @@
 
 Use when reviewing error handling, fallback behavior, retries, optional/null handling, logging, or user-facing failure states.
 
-## Core principles
+## What a caller can rely on
 
-1. Make failures observable. Recover only when the resulting behavior remains valid.
-2. Users need actionable feedback.
-3. Fallbacks must be explicit and justified.
-4. Catch blocks must be specific enough that unexpected failures still surface.
-5. A production path does not ship a mock or fake implementation. Tests, prototypes, previews, and explicit offline modes can.
+Required work either succeeds or produces an observable failure. Users get actionable feedback and maintainers have enough context to diagnose it.
+Recovery is valid only when the fallback satisfies the contract. Unexpected failures must still surface.
+A mock or fake implementation belongs in tests, prototypes, previews, or an explicit offline mode, not a production success path.
 
-## Review process
-
-### 1. Identify error-handling code
-
-Look for:
-
-- `try`/`catch` blocks or language equivalents
-- error callbacks and handlers
-- conditional branches for error states
-- fallback logic and failure defaults
-- errors that are logged while execution continues
-- optional chaining, null coalescing, or default values that may hide problems
-
-### 2. Scrutinize each handler
-
-Evaluate:
-
-- logging quality and diagnostic context
-- user-facing feedback quality
-- catch-block specificity
-- whether fallback behavior masks a real problem
-- whether the error should propagate instead of being swallowed
-
-### 3. Flag hidden failures
-
-Red flags:
-
-- empty catch blocks
-- catch-and-continue behavior
-- returning defaults without surfacing failure
-- retry loops that fail without telling the user
-- optional/null handling that silently skips required work
+Empty catches, log-and-continue handlers, defaults, and optional chaining matter when they hide a failure or skip required work.
+For retries, distinguish a recovered attempt from a final failure the caller never sees.
 
 ## Output
 
