@@ -1,6 +1,6 @@
 # WinUI theming reference (deep dictionary patterns)
 
-Load this when authoring **custom** theme dictionaries, brushes, styles, templates, or High Contrast variants. `guide.md` already covers the short rules and the most common landmines — this file is for going deeper.
+Load this when authoring **custom** theme dictionaries, brushes, styles, templates, or High Contrast variants.
 
 ## Minimal ThemeDictionary pattern
 

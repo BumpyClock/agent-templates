@@ -122,8 +122,6 @@ In a `HighContrast` dictionary, build values from the `SystemColor*Color` resour
 | `SystemColorHighlightColorBrush` | `SystemColorHighlightTextColorBrush` | Selected, hovered, pressed, in-progress |
 | `SystemColorButtonFaceColorBrush` | `SystemColorButtonTextColorBrush` | Buttons and interactive surfaces |
 
-For the keys a `HighContrast` dictionary needs, and when it can stay empty, see [High Contrast rules](theme-accessibility.md#high-contrast-rules).
-
 ---
 
 ## Part 2 — Icons

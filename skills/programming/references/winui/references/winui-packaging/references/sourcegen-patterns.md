@@ -1,6 +1,6 @@
 # Source Generator Patterns — Detailed Reference
 
-Detailed code patterns for AOT compilation and source generators. See [guide.md](../guide.md) for rules summary.
+Detailed code patterns for AOT compilation and source generators.
 
 ---
 
