@@ -1,8 +1,6 @@
 # App Intents patterns
 
 Use for App Intents implementation or review.
-Follow the [Apple reference constraints](../../guide.md#local-constraints).
-For version-specific APIs introduced in iOS 26 or 27, use [App Intents changes](../app-intents-whats-new-27/guide.md).
 
 ## Compatibility
 

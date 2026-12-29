@@ -6,7 +6,7 @@ This document covers compiler flags, build system configuration, and related set
 
 ### Per-File Enablement (Recommended for Incremental Adoption)
 
-Most projects adopt `-fbounds-safety` incrementally, enabling it one file at a time as a per-file build flag. See [adoption-strategies.md](adoption-strategies.md) for the adoption workflow.
+Most projects adopt `-fbounds-safety` incrementally, enabling it one file at a time as a per-file build flag.
 
 ### Project-Wide Enablement (After Adoption Is Complete)
 
@@ -39,5 +39,3 @@ Enables soft trap mode. Soft traps log violations instead of terminating the pro
 **Xcode:** Add the build setting `CLANG_BOUNDS_SAFETY_SOFT_TRAPS=call-minimal`. This enables soft trap mode for every source file that uses `ENABLE_C_BOUNDS_SAFETY`. For files where you manually pass `-fbounds-safety`, add the flag directly.
 
 **Other build systems:** Pass `-fbounds-safety-soft-traps=call-minimal` to every source file that uses `-fbounds-safety`.
-
-See [runtime-debugging.md](runtime-debugging.md) for more information on debugging with soft traps.

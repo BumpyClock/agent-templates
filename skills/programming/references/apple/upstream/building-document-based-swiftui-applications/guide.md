@@ -1,7 +1,7 @@
 # SwiftUI document apps
 
 Use for document creation, opening, editing, saving, export, or an authorized migration to the `Document` protocol.
-Follow the [Apple reference constraints](../../guide.md#local-constraints) and check the closure signatures and concurrency contracts for the selected API.
+Check the closure signatures and concurrency contracts for the selected API.
 
 For editable document implementations, include undo registration: SwiftUI uses the undo stack to track unsaved changes.
 Read-only viewers do not need artificial mutations or undo actions.

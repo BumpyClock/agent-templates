@@ -2,7 +2,7 @@
 
 Use to modernize test suites with Swift Testing features or migrate from XCTest.
 
-This is an SDK 27 beta snapshot. Verify signatures and availability against the installed SDK, and follow the [local constraints](../../guide.md#local-constraints).
+This is an SDK 27 beta snapshot. Verify signatures and availability against the installed SDK.
 
 Test modernization refers to two potential actions: migrating from XCTest to Swift Testing, and updating existing Swift Testing tests to use recommended patterns.
 

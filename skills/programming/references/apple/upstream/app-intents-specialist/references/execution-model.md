@@ -79,7 +79,7 @@ func perform() async throws -> some IntentResult {
 }
 ```
 
-Distinguish flow control from failure: `restartPerform` and `needsValueError` are *expected* control flow that preserve the run — don't catch and swallow them as if they were errors. Reserve thrown application errors for genuine failures (see `results-and-errors.md`).
+Distinguish flow control from failure: `restartPerform` and `needsValueError` are *expected* control flow that preserve the run — don't catch and swallow them as if they were errors. Reserve thrown application errors for genuine failures.
 
 ## Confirm *before* destructive work — a cancel throws
 

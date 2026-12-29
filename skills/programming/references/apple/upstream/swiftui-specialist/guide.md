@@ -1,7 +1,7 @@
 # SwiftUI patterns
 
 Use the relevant reference when writing or reviewing SwiftUI code.
-Follow the [Apple reference constraints](../../guide.md#local-constraints) for scope and SDK verification.
+Check API availability against the project's SDK and deployment targets.
 
 | Decision | Reference |
 | --- | --- |

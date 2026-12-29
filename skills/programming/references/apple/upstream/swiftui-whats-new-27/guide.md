@@ -1,7 +1,7 @@
 # SwiftUI changes in SDK 27
 
 Use for adoption of a listed API or a diagnostic matching its migration notes.
-Follow the [Apple reference constraints](../../guide.md#local-constraints); availability varies by API and platform.
+Availability varies by API and platform.
 Read the relevant declaration and example before selecting among similarly named overloads.
 
 | Task | Reference |

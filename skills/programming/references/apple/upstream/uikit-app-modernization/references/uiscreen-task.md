@@ -22,8 +22,6 @@ Other sites to inspect within the requested migration:
 - `UIScreen.main` passed to another function, such as `MapsIdiomIsMac(UIScreen.mainScreen)` or `UIRoundToScreenScale(value, UIScreen.mainScreen.scale)`. Follow the same context and caller-migration rules as a direct use.
 - Hardware-specific properties such as `nativeScale` without an available screen context. Report an unresolved lifecycle or interface decision rather than inventing a replacement or forcing a diff.
 
-For scope, supporting edits, and unchanged sites, use the [migration contract](../guide.md#core-principles).
-
 Inspect the actual type hierarchy and available inputs. A filename such as `Manager` or `ViewModel` is not evidence that a new overload is needed.
 
 ---

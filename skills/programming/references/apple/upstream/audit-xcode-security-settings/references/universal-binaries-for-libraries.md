@@ -47,10 +47,4 @@ lipo -info path/to/YourFramework.framework/YourFramework
 If you distribute via `.xcframework`, verify each platform's built artifact against its supported architecture contract.
 Bundle the artifacts with `xcodebuild -create-xcframework -framework <ios-device-build> -framework <ios-sim-build> ...`; this packages existing frameworks and does not change their architectures.
 
-Note that `arm64e` exists on every device platform (iOS device, macOS, visionOS device, DriverKit, tvOS device, watchOS device) but on no Simulator SDK. Simulator slices stay `arm64` (Apple Silicon Mac) plus `x86_64` (Intel Mac) — see `pointer-authentication.md` for the full platform table.
-
-## Related References
-
-- `pointer-authentication.md` — what arm64e and pointer authentication actually do, and the consumer-side compatibility note for binary dependencies.
-- `enhanced-security.md` — how Enhanced Security build settings (including pointer authentication) cascade to library/framework targets even though entitlements do not apply to them.
-- `security-settings-reference.md` — the entry for `ARCHS` in the Enhanced Security section.
+Note that `arm64e` exists on every device platform (iOS device, macOS, visionOS device, DriverKit, tvOS device, watchOS device) but on no Simulator SDK. Simulator slices stay `arm64` (Apple Silicon Mac) plus `x86_64` (Intel Mac).

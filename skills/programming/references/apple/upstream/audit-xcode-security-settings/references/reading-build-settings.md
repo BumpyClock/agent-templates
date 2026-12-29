@@ -23,7 +23,7 @@ Field reference:
 
 If `GetTargetBuildSettings` writes its output to a saved file due to a token limit, run `scripts/filter_build_settings.py` against that file to extract the tracked macros (security-reference macros plus `CODE_SIGN_ENTITLEMENTS`, `SDKROOT`, `SUPPORTED_PLATFORMS`). Do not read the saved file linearly.
 
-The script lives at `scripts/filter_build_settings.py` relative to the parent guide. It derives its filter regex from `references/security-settings-reference.md` at runtime, so adding settings to the reference automatically extends the filter. Override with `--regex` if you need a narrower filter.
+Run the commands below from the parent guide's directory. The [filter script](../scripts/filter_build_settings.py) derives its regex from the [settings reference](security-settings-reference.md) at runtime, so adding settings to the reference automatically extends the filter. Override with `--regex` if you need a narrower filter.
 
 ### Compact `name=value` view
 
@@ -75,7 +75,7 @@ A *tracked macro* is either:
 2. **Project-wide once.** Scan in two passes with the filter regex: `XcodeGrep` over `*.xcconfig`, and `grep -nE` via Bash on `<project-root>/<ProjectName>.xcodeproj/project.pbxproj` (Xcode's project description file inside the `.xcodeproj` bundle). Group hits by (source, file) and per macro count `numMatchesInXCConfigs` / `numMatchesInPbxproj`; collect the file:line citations into `matchLocations`.
 3. **Join.** For each (target, tracked macro), emit one row combining the per-target columns with the project-wide counts and citations.
 
-The filter regex comes from `references/security-settings-reference.md` (backtick-quoted macro names extracted at runtime) together with `CODE_SIGN_ENTITLEMENTS`, `SDKROOT`, and `SUPPORTED_PLATFORMS`; both the script and the project-wide grep share it, so adding a setting to the reference automatically extends both.
+The filter regex comes from `security-settings-reference.md` (backtick-quoted macro names extracted at runtime) together with `CODE_SIGN_ENTITLEMENTS`, `SDKROOT`, and `SUPPORTED_PLATFORMS`; both the script and the project-wide grep share it, so adding a setting to the reference automatically extends both.
 
 ### Predicates
 

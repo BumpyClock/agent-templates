@@ -2,7 +2,7 @@
 
 Use to verify app behavior on a device or simulator via screenshots, UI hierarchy, and touch interactions.
 
-This is an SDK 27 beta snapshot. Verify signatures and availability against the installed SDK, and follow the [local constraints](../../guide.md#local-constraints).
+This is an SDK 27 beta snapshot. Verify signatures and availability against the installed SDK.
 
 ---
 

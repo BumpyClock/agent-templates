@@ -32,9 +32,8 @@ If a tool is absent, use an equivalent that preserves project scoping and requir
 Do not infer distribution, account, entitlement, or security-setting change approval from a reference.
 Shared scope, delegation, and validation policies still apply. Task references own API mechanics and domain-specific failure conditions, not a second execution policy.
 
-For build, concurrency, performance, simulator, or distribution workflows, use [iOS and macOS Development](../../../ios-macos-development/SKILL.md).
-When Xcode's `DeviceInteraction` tools are absent, use that skill's simulator debugger.
-For App Intents and test migration, the references above own API rules and compatibility. That skill's App Intents guide and Swift Testing playbook add design workflow and examples; where they disagree, the references above win.
+When Xcode's `DeviceInteraction` tools are absent, use the [simulator debugger](../../../ios-macos-development/ios-debugger-agent/guide.md).
+For App Intents and test migration, the references above own API rules and compatibility. They take precedence over supplementary workflow examples in the iOS and macOS Development skill.
 Match the Swift tools version and deployment target in the project or `Package.swift` before using newer language modes.
 Keep the project's existing test framework; migrate XCTest to Swift Testing only when the task requests it.
 

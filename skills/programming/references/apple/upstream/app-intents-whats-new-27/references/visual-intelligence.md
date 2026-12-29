@@ -3,7 +3,7 @@
 
 If the user's deployment target is below the availability listed for a given API in this reference (`IntentValueQuery` and `SemanticContentDescriptor` are iOS 26.0; `@UnionValue` / `AppUnionValue` are effectively iOS 27.0; `OpenIntent` back-deploys to iOS 16.0), the new usage requires availability gating. See "Deployment target below the API's floor" below for the gating shape to use.
 
-Visual intelligence lets the system hand your app what the camera or a screenshot sees and ask which of your entities match: you supply the query, the result types, and the "open" intents that make each result actionable. The running example is **TravelTracking**, a travel app with a `LandmarkEntity` and a `LandmarkCollectionEntity`. Associating the entity on the *current screen* with "this" is a separate surface — see `onscreen-entities.md`; proactively surfacing entities (`RelevantEntities`, `AppEntityContext`) lives in `relevance-and-context.md`.
+Visual intelligence lets the system hand your app what the camera or a screenshot sees and ask which of your entities match: you supply the query, the result types, and the "open" intents that make each result actionable. The running example is **TravelTracking**, a travel app with a `LandmarkEntity` and a `LandmarkCollectionEntity`. Associating the entity on the *current screen* with "this" is a separate surface. For proactive suggestions (`RelevantEntities`, `AppEntityContext`), see `relevance-and-context.md`.
 
 ## IntentValueQuery for visual intelligence
 

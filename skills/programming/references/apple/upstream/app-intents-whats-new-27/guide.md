@@ -1,7 +1,7 @@
 # App Intents changes
 
 Use for a listed version-specific API or migration.
-Follow the [Apple reference constraints](../../guide.md#local-constraints) and the shared [App Intents compatibility contract](../app-intents-specialist/guide.md#compatibility).
+Follow the shared [App Intents compatibility contract](../app-intents-specialist/guide.md#compatibility).
 Availability is per symbol, not per section heading; consult the reference's table and the installed SDK.
 For non-version-specific patterns, use [App Intents patterns](../app-intents-specialist/guide.md).
 

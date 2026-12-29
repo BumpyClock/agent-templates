@@ -40,7 +40,7 @@ For capability adoption, assess these settings and any explicit exceptions:
 
 Ideally, both should be set at project level. The apply path:
 
-1. For authorized project-wide enablement, set `ENABLE_ENHANCED_SECURITY = YES` through the existing project-level configuration. Use the [parent guide](../guide.md#apply-authorized-changes) for tool limitations and verification of effective inheritance. Do not infer project-wide scope from a request concerning one target.
+1. For authorized project-wide enablement, set `ENABLE_ENHANCED_SECURITY = YES` through the existing project-level configuration. Verify the effective value inherited by each target. Do not infer project-wide scope from a request concerning one target.
 2. No simulator handling is required: the build system automatically drops `arm64e` from a simulator SDK's effective architectures (simulator SDKs define no `arm64e`), so simulator builds keep working with `arm64` and need no `ENABLE_POINTER_AUTHENTICATION = NO` override. Only override `ENABLE_POINTER_AUTHENTICATION = NO` (unconditional, at the target level via `UpdateTargetBuildSetting` or the target's xcconfig) on a target that links a binary dependency not shipping `arm64e` — that dependency can't be linked as `arm64e` on any platform. See `pointer-authentication.md` for the platform / `arm64e` details. Skip if the target already has an explicit value — respect existing user intent.
 
 ## Part B — Entitlements

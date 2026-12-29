@@ -70,7 +70,7 @@ static int GetExtNext(Handle *H, uint8_t *__bidi_indexable *Out) {
 
 **Before reaching for this pattern, prune.** Check each `__bidi_indexable` / `__indexable` against [Redundant `__bidi_indexable` / `__indexable` Annotations](#redundant-__bidi_indexable--__indexable-annotations) below. Locals already default to `__bidi_indexable`, and casts on expressions that are already (or can implicitly become) `__bidi_indexable` don't need the annotation. If pruning leaves no remaining uses in this file, you don't need this pattern at all.
 
-**When this pattern applies (after pruning).** A `.c` file still uses `__bidi_indexable` or `__indexable` by name on an internal signature, local declaration, or cast where the annotation is needed, and must also compile with `-fbounds-safety` off. This can be a supported build configuration or an explicitly requested source-before-enablement checkpoint in [adoption strategies](adoption-strategies.md).
+**When this pattern applies (after pruning).** A `.c` file still uses `__bidi_indexable` or `__indexable` by name on an internal signature, local declaration, or cast where the annotation is needed, and must also compile with `-fbounds-safety` off. This can be a supported build configuration or an explicitly requested source-before-enablement checkpoint.
 
 **Pattern.** At the top of the `.c` file, after `#include <ptrcheck.h>`:
 
@@ -136,7 +136,7 @@ Create a bounds-safe internal implementation and reduce the public function to a
 
 1. Move all implementation logic into a new internal safe function
 2. The original public function becomes a thin shim that delegates to the safe version
-3. Internal callers call the safe function directly — never the legacy shim. *(Skip in header-only adoption — see [§3 Safe Wrapper retrofits](adoption-strategies.md#3-safe-wrapper-retrofits-if-any-captured) for why.)*
+3. Internal callers call the safe function directly — never the legacy shim. *(Skip in header-only adoption.)*
 4. Mark the legacy function's **declaration** with `__ptrcheck_unavailable_r(safe_function_name)` — this makes it unavailable in `-fbounds-safety` builds while keeping it available for non-adopted callers. The attribute only needs to be on the declaration, not the definition.
 
 **Example:**
@@ -173,7 +173,7 @@ void MergeColorMaps(const Map *A, const Map *B,
 }
 ```
 
-**Header-only variant.** When the Safe Wrapper is being applied as part of *header-only* adoption (see [§3 Safe Wrapper retrofits](adoption-strategies.md#3-safe-wrapper-retrofits-if-any-captured)), the implementation file is **not** compiled with `-fbounds-safety`. Three adjustments to the shape above:
+**Header-only variant.** When the Safe Wrapper is being applied as part of *header-only* adoption, the implementation file is **not** compiled with `-fbounds-safety`. Three adjustments to the shape above:
 
 - **Drop the forge in the legacy shim.** With the flag off in the impl, `__unsafe_indexable` and `__counted_by(...)` are both just plain pointers — passing the legacy parameter directly to the `*Safe` variant compiles cleanly. Add a forge **only** if the file is later switched to full adoption.
 - **Keep the annotations on the Safe variant's *definition*** so it matches the header declaration verbatim. Per [language-overview.md](language-overview.md) `ptrcheck.h` expands the annotations to empty when the flag is off, so they are inert at the impl's compile site — but they are required for redeclaration consistency and they keep the signature ready for full adoption later.
@@ -196,9 +196,8 @@ The `UnionSafe` definition is unchanged from the full-adoption example.
 - The legacy wrapper exists purely for API/ABI backwards compatibility
 - Forward-declare safe functions as `static` only if needed for ordering (e.g., mutual recursion between related safe functions)
 
-For sequencing and authorization, use the adoption workflow's [deferred-wrapper guidance](adoption-strategies.md#capturing-deferred-safe-wrapper-retrofits).
-Full adoption migrates internal callers; [header-only wrapper work](adoption-strategies.md#3-safe-wrapper-retrofits-if-any-captured) leaves those callers unchanged and requires the corresponding source-edit scope.
-For [partial adoption](adoption-strategies.md#skipping-a-files-enablement), compilation does not establish caller migration in non-adopting translation units.
+Full adoption migrates internal callers; header-only wrapper work leaves those callers unchanged and requires the corresponding source-edit scope.
+For partial adoption, compilation does not establish caller migration in non-adopting translation units.
 
 ### Calling Non-Adopted Libraries
 

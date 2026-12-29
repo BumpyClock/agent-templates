@@ -3,7 +3,7 @@
 
 If the user's deployment target is below iOS 27 / macOS 27 / watchOS 27 / tvOS 27 / visionOS 27, the parameter behavior in this reference requires availability gating. The `@UnionValue` macro itself is older and back-deploys (`@available(macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0, *)`), but the `AppUnionValue` / `AppUnionValueCasesProviding` conformances that let a union type act as a Shortcuts parameter — and the parameter-summary interpolation for its components — are `@available(anyAppleOS 27.0, *)`. In practice a `@UnionValue` type is only usable as a `@Parameter` once the deployment target is 27.0, so gate at **27.0** wherever the parameter behavior is what you need. See "Deployment target below SDK 27" below for the gating shape.
 
-`@UnionValue` lets one value be any of several unrelated types — `case place(PlaceDescriptor)` or `case address(String)`. The sibling `visual-intelligence.md` covers `@UnionValue` for multi-type visual-query **results** (returning `[LandmarkResult]` from an `IntentValueQuery`). This reference is about the other direction: using a `@UnionValue` type as **parameter input** in a Shortcuts action, where the new-in-27 `AppUnionValue` / `AppUnionValueCasesProviding` conformances give the union the nominal identity and per-case metadata the editor needs to render a case picker and a parameter summary.
+`@UnionValue` lets one value be any of several unrelated types — `case place(PlaceDescriptor)` or `case address(String)`. This reference covers **parameter input** in a Shortcuts action, not multi-type visual-query **results**. The new-in-27 `AppUnionValue` / `AppUnionValueCasesProviding` conformances give the union the nominal identity and per-case metadata the editor needs to render a case picker and a parameter summary.
 
 The running example is drawn from Apple's published **CometCal** calendar sample, whose `EventLocation` union lets a calendar event's location be either a structured place or a free-text address.
 
@@ -114,7 +114,7 @@ struct CreateEventIntent {
 
 Never define the `Cases` enum or its conformance yourself — the macro generates it and wires `Cases.UnionValue == Self`; a hand-written one will not satisfy the `where` clauses. Put customization in an extension on the union, not on `Cases`.
 
-Also mind the availability split: the `@UnionValue` macro attribute reads as iOS 18.0, but that floor is a red herring for parameter use. The parameter picker, custom metadata, and summary interpolation all depend on the 27.0 conformances, so gate at iOS 27.0 whenever the union is a Shortcuts parameter — matching the RESULTS guidance in `visual-intelligence.md`.
+Also mind the availability split: the `@UnionValue` macro attribute reads as iOS 18.0, but that floor is a red herring for parameter use. The parameter picker, custom metadata, and summary interpolation all depend on the 27.0 conformances, so gate at iOS 27.0 whenever the union is a Shortcuts parameter.
 
 ## Deployment target below SDK 27
 
