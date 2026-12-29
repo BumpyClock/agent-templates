@@ -7,9 +7,7 @@ description: Build a throwaway prototype to answer a design or behavior question
 
 A prototype is throwaway code that answers a question. The question determines the artifact and the evidence.
 
-## Pick a branch
-
-Select the branch from the requested question:
+## Evidence by question
 
 - A person needs to explore logic or state transitions: [LOGIC.md](LOGIC.md). Produce a shareable HTML demonstration.
 - A visual design needs comparison: [UI.md](UI.md). Produce distinguishable variants with a visible selection control.
@@ -18,13 +16,13 @@ Select the branch from the requested question:
 Ask the user when an unresolved product preference changes the question.
 Use available evidence directly when it already answers the question.
 
-## Shared rules
+## What makes the result useful
 
-1. Name the decision and completion condition before implementation. Limit work to evidence that can inform that decision.
-2. Isolate the artifact from production behavior. Use a scratch location for probes or a clearly marked, non-production route for contextual UI variants.
-3. Use memory or explicitly disposable local data by default. Obtain authorization before external effects or access to shared state.
-4. Expose relevant state, inputs, and results. Provide a simple command or file that reproduces the observation.
-5. Report the answer, tradeoffs, artifact location, and uncertainty. Preserve agreed artifacts and remove temporary instrumentation that no longer serves the task.
+The user can see the question, reproduce the observation from a file or command, and understand which inputs or state changed the result.
+Report the answer, tradeoffs, artifact location, and uncertainty. Preserve agreed artifacts and remove temporary instrumentation no longer needed.
+
+Keep the prototype isolated from production. Use memory or explicitly disposable local data by default.
+External effects and access to shared state require authorization.
 
 Use tests when they help answer the question.
 Keep security and error behavior appropriate to the probe's actual access and side effects.
