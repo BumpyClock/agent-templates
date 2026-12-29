@@ -11,15 +11,8 @@ description: Inspect Windows UI Automation state or automate requested UI behavi
 
 The examples below describe UIA mechanics, not a required test inventory.
 
-### Approach
-
-The goal of this guide is to validate UI and app functionality automatically, without manual interaction, by exercising the app's UI elements, verifying their state, and asserting that the app behaves as expected under test conditions.
-
-There are two main approaches:
-1. Interactive exploration — manually run the app, use `winapp ui <command>` to explore the UI tree, find AutomationIds, verify element properties, and test functionality interactively. This is useful for discovery, but slow and expensive if repeated for every test iteration.
-2. Scripted batch testing — generate a `ui-tests.ps1` script that exercises selected UI contracts and asserts expected behavior in one pass. This allows you to run the tests automatically, capture results, and iterate quickly without manually interacting with the app each time.
-
-For a few checks, run `winapp ui` commands such as `wait-for` directly. Write a `ui-tests.ps1` script only for a repeatable suite or when the user asks for one. Explore interactively when selectors are unknown, such as flyouts, dialogs, or lazy-loaded content.
+Verify the user-visible result of each affected interaction. A successful command alone does not establish the result.
+Direct `winapp ui` checks such as `wait-for` can answer focused questions. Use a script for repeatable suites or when requested.
 
 ### `winapp ui` Verbs
 
@@ -30,18 +23,19 @@ For a few checks, run `winapp ui` commands such as `wait-for` directly. Write a 
 
 Run `winapp ui --cli-schema` for the complete command structure as JSON, or `winapp ui <verb> --help` for any single verb.
 
-### Step 1: Use the Running App
+### Target process
 
-If the app is already running, use its PID. **Do NOT relaunch** — use the PID already captured from the build step. If the app is not running, build and launch it using the [development guide](../winui-dev-workflow/guide.md).
+Use the PID of the intended build. Reuse a running instance when it represents the state under test.
+For a required build or launch, see the [development guide](../winui-dev-workflow/guide.md).
 
-### Step 2: Write the Test Script
+### Selectors and example test suite
 
 Inspect the runtime tree when selectors or state are uncertain. Source code alone does not establish runtime UI Automation exposure.
 Open transient surfaces before inspection:
 ```powershell
 winapp ui inspect -a <PID> --interactive
 ```
-Then read the XAML files to find AutomationIds that aren't currently visible (flyout items, dialog buttons, secondary pages).
+XAML can suggest AutomationIds for hidden flyouts, dialogs, and secondary pages.
 
 Adapt `ui-tests.ps1` to the affected contracts and requested validation scope:
 
@@ -155,7 +149,7 @@ Select checks for the affected requirements. Use this table for UIA mechanics:
 | "Data persists" | Set values, `invoke` a button (to commit bindings), verify data file on disk (`Get-Content` + `ConvertFrom-Json`) |
 | "Controls have stable automation selectors" | `inspect --interactive --json` + check required AutomationIds |
 
-### Step 3: Run and Read Results
+### Evidence from the example suite
 
 ```powershell
 .\ui-tests.ps1 -AppPid <PID>
@@ -165,14 +159,12 @@ Read `test-results.json` for structured pass/fail. Diagnose failures against the
 
 AutomationId presence checks selector stability. Accessibility also requires appropriate names, roles, keyboard access, and focus behavior.
 
-### Step 3.5: Look at the Screenshots
+### Visual correctness
 
 UIA assertions do not establish visual correctness.
 For layout, theme, or visual-state changes, capture and inspect the affected states.
 
-Capture the initial state and any state after a major interaction (the State Screenshots block in the script template above handles this).
-
-Use these questions for the affected visual contract:
+Compare initial and changed states when the difference matters. Relevant checks include:
 - [ ] No unintended scrollbars
 - [ ] No text ending in `…` that shouldn't be
 - [ ] Hero elements fully visible (not sliced)
@@ -183,9 +175,9 @@ Use these questions for the affected visual contract:
 - [ ] Theming matches the user's ask (Light/Dark/HighContrast if relevant)
 - [ ] Focus/hover/error states render if tested
 
-Resolve visual defects within the requested scope before completion. Diagnose layout constraints before a window size change.
+Check layout constraints before attributing a defect to window size.
 
-### Step 4: Fix and Rerun (if the user asked for it)
+### Failure handling
 
 For an implementation request, diagnose and correct failures caused by the change, then rerun affected checks.
 For a read-only test request, report failures without edits.
