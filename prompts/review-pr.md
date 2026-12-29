@@ -39,7 +39,7 @@ Run a comprehensive pull request review using specialized agents plus focused pr
    - **If test files changed**: pr-test-analyzer
    - **If comments/docs added**: technical-writer, with `skills/programming/references/refactoring/deslop.md`
    - **If error handling changed**: reviewer, with `skills/programming/references/error-handling/silent-failures.md`
-   - **If types added/modified**: reviewer, with `skills/programming/references/design/type-design.md`
+   - **If types added/modified**: reviewer checks whether the types enforce the intended invariants and preserve caller contracts.
    - **If simplification is requested**: reviewer, with `skills/programming/references/refactoring/deslop.md` and `skills/programming/references/refactoring/clean-refactoring.md`
 
 5. **Launch Review Passes**
