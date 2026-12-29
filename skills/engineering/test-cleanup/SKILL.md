@@ -22,16 +22,10 @@ Honor existing approval requirements without a second approval for already autho
 Assess test value from the contract, coverage, and maintenance cost, regardless of age or presumed AI authorship.
 A lower test count is not an acceptance criterion.
 
-## Audit
+## Evidence for each verdict
 
-1. Identify the relevant runner, fixtures, generated cases, and current results.
-2. Read candidate tests, the behavior they exercise, and related coverage.
-3. Classify each inspected candidate as keep, delete, rewrite, or unresolved.
-4. Record evidence for proposed changes and the coverage that remains.
-5. Present the proposed changes, then apply them if the task authorizes edits.
-
-Use search patterns to locate candidates, not to decide their verdicts.
-Delegate independent suite areas when that reduces work, then inspect evidence for proposed deletions.
+Base each verdict on the behavior exercised and the coverage that would remain, including fixtures and generated cases.
+Search patterns can locate candidates but cannot establish equivalence.
 
 | Verdict | Required basis |
 | --- | --- |
@@ -51,7 +45,7 @@ A tautology can warrant deletion without a replacement when it protects no behav
 A test that conceals an unprotected contract usually warrants a focused rewrite.
 Retain tests when equivalence depends only on similar names, shared lines, or presumed implementation intent.
 
-## Apply coherent batches
+## Evidence after cleanup
 
 Record a relevant baseline before edits and identify pre-existing failures.
 If execution is unavailable, disclose that limit and restrict edits to changes supported by other direct evidence.
@@ -59,8 +53,8 @@ If execution is unavailable, disclose that limit and restrict edits to changes s
 - Keep production behavior and supported APIs unchanged during test cleanup.
 - Remove test fixtures or helpers only when the cleanup makes them unused within the inspected dependencies.
 - Select rewrite scope and test level for the affected contract.
-- Run checks that exercise retained and revised coverage after each coherent batch.
-- Inspect the final diff for weakened assertions, suppressed failures, and lost inputs or environments.
+- Verify that retained and revised coverage still detects the relevant failures.
+- Account for changes to assertion strength, failure visibility, inputs, and environments.
 
 Investigate a failed test before its deletion or relaxation.
 Preserve useful parameterized, property, snapshot, compile-time, interaction, and smoke tests when their contracts justify them.

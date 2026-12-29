@@ -1,12 +1,12 @@
 ---
 name: deslop
-description: Remove AI-generated code slop and clean up code style
+description: Remove unnecessary changes and style inconsistencies introduced by the branch without changing behavior.
 disable-model-invocation: true
 ---
 
-# Remove AI code slop
+# Clean up the branch diff
 
-Check the diff against main and remove AI-generated slop introduced in the branch.
+Leave the branch diff against main consistent with nearby code. Judge the added complexity by its effect, not by presumed authorship.
 
 ## Focus Areas
 
@@ -21,10 +21,10 @@ Check the diff against main and remove AI-generated slop introduced in the branc
 
 ## Output
 
-Keep the final summary concise (1-3 sentences): what was removed or simplified, and what verification ran.
+Summarize what became simpler and what evidence supports unchanged behavior.
 
 ## Guardrails
 
-- Keep behavior unchanged unless fixing a clear bug.
+- Preserve behavior. Treat bug fixes as separate work unless authorized.
 - Prefer minimal, focused edits over broad rewrites.
-- Re-run the relevant verification after cleanup.
+- Verify the affected behavior with relevant checks.

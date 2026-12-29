@@ -7,8 +7,7 @@ disable-model-invocation: true
 # Code review
 
 Review the requested changes against their requirements and repository contracts.
-Use this workflow for a distinct review task or a concrete concern that warrants review during authorized work.
-Routine implementation checks do not require a separate review workflow.
+Routine implementation checks do not require a separate review.
 
 ## Scope
 
@@ -25,10 +24,9 @@ Use supplied requirements first, then relevant issue or repository context.
 If no spec is available, continue with code and contract checks and state the limit.
 Do not require tracker setup or a new spec to review a diff.
 
-## Assess
+## Evidence for findings
 
-Inspect changed code and the callers, contracts, or tests needed to establish its effects.
-Search for repository standards, including `CODING_STANDARDS.md` and `CONTRIBUTING.md` when present.
+Ground findings in the changed code, its effect on callers, and applicable contracts, tests, or repository standards.
 Prioritize concrete defects, requirement gaps, and consequential maintainability regressions.
 Distinguish new or worsened problems from unrelated pre-existing defects.
 
@@ -52,10 +50,8 @@ For a maintainability-focused review or a concrete structural concern, read [Sta
 Use targeted checks to resolve material uncertainty.
 Reuse applicable evidence instead of rerunning checks solely because review began.
 
-Delegate independent concerns when separate context or expertise will improve the review.
-Give each reviewer a fresh context with the actual scope and relevant evidence when the harness supports it.
-Wait for delegated review results and aggregate them before delivering the review.
-Reconcile duplicate or conflicting claims before delivery.
+When independent expertise would improve the review, give reviewers the relevant scope and evidence.
+Account for their results, reconcile conflicting claims, and report a shared cause once.
 
 ## Report
 

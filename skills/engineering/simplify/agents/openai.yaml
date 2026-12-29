@@ -1,6 +1,6 @@
 interface:
   display_name: "simplify"
-  short_description: "Review the diff and simplify for net less code"
-  default_prompt: "Use $simplify to review the diff for net less code."
+  short_description: "Reduce unnecessary complexity in the diff"
+  default_prompt: "Use $simplify to simplify this diff while preserving behavior and useful coverage."
 policy:
   allow_implicit_invocation: false

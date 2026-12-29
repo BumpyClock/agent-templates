@@ -1,6 +1,6 @@
 interface:
   display_name: "Deslop"
-  short_description: "Remove AI-generated slop from the branch diff"
-  default_prompt: "Use $deslop to check the diff against main and remove AI-generated slop introduced in the branch."
+  short_description: "Remove unnecessary changes from the branch diff"
+  default_prompt: "Use $deslop to clean up the diff against main while preserving behavior and local style."
 policy:
   allow_implicit_invocation: false

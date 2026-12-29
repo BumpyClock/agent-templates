@@ -1,20 +1,13 @@
 ---
 name: simplify
-description: Review the current diff and remove unnecessary complexity for net less code.
+description: Simplify the current diff while preserving behavior and useful coverage.
 disable-model-invocation: true
 ---
 
 # Simplify
 
-Review the current diff from first principles and look for simplifications that result in net less code.
-
-## Pass order
-
-1. Challenge anything unnecessary, overly complicated, or built on weak assumptions.
-2. Delete what is not needed before reshaping what remains.
-3. Simplify the remaining code once dead weight is gone.
-
-Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.
+Reduce the effort needed to understand and maintain the change. Preserve required behavior, useful boundaries, and test coverage.
+Prefer removing unnecessary work over making it faster or adding automation for it.
 
 ## What to cut
 
