@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.11.0",
   "defaultProvider": "cliproxyapi",
   "defaultModel": "zai/GLM-5.4",
   "defaultThinkingLevel": "high",
@@ -108,8 +108,8 @@
   "extensions": [],
   "steeringMode": "all",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
     "{\"source\":\"npm:@bumpyclock/pi-statusbar\",\"scope\":\"user\"}": "0.1.2",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
   }
 }
