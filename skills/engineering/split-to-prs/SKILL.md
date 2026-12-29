@@ -5,7 +5,7 @@ disable-model-invocation: true
 ---
 # Split to PRs
 
-Turn one pile of work into a few small PRs.
+Give reviewers independently understandable PRs that together preserve all intended work.
 
 ## Hard rules
 
@@ -14,25 +14,15 @@ Turn one pile of work into a few small PRs.
 - Always save a recoverable snapshot before moving work around. This often starts from dirty work on `main`, so do not assume there is already a safe branch.
 - Stage only named files or hunks. No `git add .` / `git add -A`.
 
-## 1. Check the state
+## What the plan must explain
 
-Compare the current work to the repo's default branch, including committed and uncommitted changes. Summarize the real slices you see, and use the chat history to recover intent.
+Account for committed and uncommitted work relative to the default branch. Use the conversation and ownership signals such as `CODEOWNERS` to identify reviewer boundaries.
+Show what each PR delivers, its base, and any real dependencies. A diagram can help with complex stacks.
+Prefer independent PRs off the default branch. Keep tightly coupled changes together and stack consumers on their prerequisites only when necessary.
 
-Before proposing slices, find ownership signals for the touched paths (`CODEOWNERS`, nested ownership files, or repo equivalents) and use them to identify natural reviewer boundaries.
+## Recoverability and publication
 
-## 2. Propose the split
-
-Use judgment on detail. Usually PR titles are enough. Add a one-line scope note only when a title is unclear. Show a Mermaid diagram when there are multiple slices.
-
-Optimize for reviewer-aligned PRs with minimal unrelated diff: split independent owners or concerns, keep tightly coupled changes together, and when stacking is necessary, order foundations before consumers.
-
-Default to independent PRs off the default branch. Stack PRs only when the dependency is real.
-
-Ask for approval before starting.
-
-## 3. Execute the split
-
-- If there is uncommitted work, save a recoverable snapshot without changing the working tree:
+- For tracked changes, this example saves a snapshot without changing the working tree. Protect untracked files separately before moving them:
 
   ```bash
   SHA=$(git stash create "pre-split")
@@ -41,8 +31,8 @@ Ask for approval before starting.
   fi
   ```
 
-- For each approved slice, create a branch from the right base, stage and commit only the planned files or hunks, then push and open the PR.
+- Each authorized PR should contain only its approved changes against the intended base. Verify the combined changes preserve the original work.
 
-## 4. Report back
+## Handoff
 
 Keep it short: PR titles and URLs, plus anything left on the starting branch or working tree. Do not delete the backup ref or original branch unless the user asks.

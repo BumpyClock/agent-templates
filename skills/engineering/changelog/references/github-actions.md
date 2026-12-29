@@ -6,7 +6,8 @@ The source is the `Changelog` workflow in `github-app` at `.github/workflows/cha
 
 ## Settle the target configuration
 
-Inspect the target repository before creating `.github/workflows/changelog.yml`. Extend existing automation rather than adding a competing generator. Reuse the entry and release criteria in [Changelog](../SKILL.md).
+The repository should have one generator applying the same entry and release criteria as manual changelog work.
+Extend existing automation where available rather than creating a competing `.github/workflows/changelog.yml`.
 
 | Choice | Adaptation |
 | --- | --- |
