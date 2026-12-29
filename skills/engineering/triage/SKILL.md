@@ -1,14 +1,13 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
+description: Assess issues and external PRs, recommend a category and next state, and draft briefs or apply authorized changes.
 disable-model-invocation: true
 ---
 
 # Triage
 
-Move issues on the project issue tracker through a small state machine of triage roles.
-
-If this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
+Help the maintainer decide what needs attention, what is known, and who can act next.
+Where the tracker accepts external PRs, use the same roles as issues and account for the attached code. Resolve a bare `#42` using the tracker configuration.
 
 Every comment or issue posted to the issue tracker during triage **must** start with this disclaimer:
 
@@ -70,27 +69,28 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 ## Triage a specific issue or PR
 
-1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. Inspect relevant code using the project's domain glossary, respecting ADRs in the area. Run two checks: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, recommend an already-implemented `wontfix` outcome (step 5). (b) **prior rejection**: retrieve relevant `.out-of-scope/` records by concept and synonyms, reading matching or related entries and broadening the search when the evidence is inconclusive ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
+Recommend a category and state with the evidence that would let a maintainer judge the recommendation.
+Account for the full report, comments, labels, prior answers, relevant code and ADRs, and the diff for a PR.
+Use domain concepts and synonyms to distinguish an existing implementation from a [previous rejection](OUT-OF-SCOPE.md). Cite the relevant evidence.
 
-2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request, including whether it's already implemented. Obtain direction before applying a new outcome. Reuse explicit approval of an unchanged outcome, and continue authorized read-only verification without another approval round.
+Distinguish a confirmed claim, a failed reproduction, missing details, and a verification limit.
+Use safe, authorized checks when reproduction would resolve uncertainty. Run untrusted code only in an environment authorized for it.
+Missing access is not evidence against the reporter.
 
-3. **Verify the claim.** Before any grilling, check that the claim holds up. For a bug, if necessary reproduce it from the reporter's steps using checks you have assessed as safe and authorized. For a PR, inspect the diff and run relevant checks only in an environment authorized for untrusted code. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). If access or safety prevents verification, state that limitation rather than treating it as a failed claim. A confirmed verification makes a much stronger agent brief.
+Ask only about consequential questions that remain open. Keep terminology and ADR proposals in the discussion unless repository edits are authorized.
+Reuse approval for an unchanged outcome. A new recommendation requires maintainer direction before any mutation.
 
-4. **Grill (if needed).** Use "grilling" for material unresolved decisions, reusing prior answers. Use "domain-modeling" when domain terms need sharpening. Keep glossary wording and ADR proposals in the discussion unless repository edits were authorized; within authorized editing, persist resolved terms without asking again for each entry.
+### Authorized outcomes
 
-5. **Apply the outcome:**
-   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
-   - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
-   - `needs-info`: post triage notes (template below).
-   - For `wontfix`, close the issue, with the comment depending on *why*:
-     - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones).
-     - **Rejected (bug)**: give a polite explanation, then close.
-     - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
-   - `needs-triage`: apply the role. Optional comment if there's partial progress.
+- `ready-for-agent`: post an [agent brief](AGENT-BRIEF.md).
+- `ready-for-human`: use the same brief structure and identify the judgment, access, or manual testing that requires a person.
+- `needs-info`: post triage notes using the template below.
+- `needs-triage`: apply the role. A comment is optional for partial progress.
+- `wontfix`: explain the reason before closing. For existing behavior, point to the implementation without recording a rejection. For a rejected bug, explain the decision. For a rejected enhancement, record and link the [out-of-scope decision](OUT-OF-SCOPE.md) when authorized.
 
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", state the requested role change and apply it directly using the configured mapping. Skip grilling and repeated confirmation. Do not add a comment or close the issue unless that action was also requested or approved. If no agent brief exists, offer to draft one without delaying the requested role change.
+If the maintainer says "move #42 to ready-for-agent", apply the mapped role change without repeated confirmation. This alone does not authorize a comment or closure. A missing agent brief is worth flagging but does not block the requested role change.
 
 ## Needs-info template
 
@@ -108,7 +108,7 @@ If the maintainer says "move #42 to ready-for-agent", state the requested role c
 - question 2
 ```
 
-Capture everything resolved during grilling under "established so far" so the work isn't lost. Questions must be specific and actionable, not "please provide more info".
+Keep resolved points under "established so far". Ask for specific missing evidence or decisions.
 
 ## Resuming a previous session
 

@@ -10,52 +10,23 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 When fetching tracker context or preparing publication, read [Tracker integration](../triage/TRACKER.md) for destination, role mapping, and authorization rules. Missing tracker setup does not block a draft breakdown.
 
-## Process
+## Independently verifiable tickets
 
-### 1. Gather context
+Use settled requirements from the conversation, supplied sources, and relevant comments. Respect project vocabulary and ADRs.
+Inspect code where it could change the scope, contract, or dependencies.
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Each ticket should fit one focused session and deliver behavior a reviewer can demonstrate or verify across the layers involved.
+Name the acceptance checks and only the prerequisites that actually block the work. A ticket without blockers can start immediately.
 
-### 2. Explore the codebase (optional)
+For a wide mechanical refactor that cannot land in independent slices, express the compatibility dependencies.
+For example, introduce a replacement alongside the old form, migrate callers in reviewable groups, and remove the old form only when all callers have migrated.
+If the groups cannot pass CI independently, identify the shared integration branch and the final verification ticket they all block.
 
-Inspect relevant code only where it could change the slicing, contracts, or blocking edges. Reuse existing evidence. Ticket titles and descriptions should use the project's domain glossary vocabulary and respect ADRs in the affected area.
+## Approval and publication
 
-Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
-
-### 3. Draft vertical slices
-
-Break the work into **tracer bullet** tickets.
-
-<vertical-slice-rules>
-
-- Each slice delivers a complete behavior through the layers it needs. Select checks for that behavior.
-- A completed slice is demoable or verifiable on its own
-- Each slice is sized to fit in a single fresh context window
-- Put necessary prefactoring before the slices it genuinely gates
-
-</vertical-slice-rules>
-
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
-
-**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
-
-### 4. Review new or changed decomposition
-
-Reuse explicit approval of an unchanged breakdown. When proposing new or materially changed deliverables or blocking edges, present the breakdown as a numbered list. For each ticket, show:
-
-- **Title**: short descriptive name
-- **Blocked by**: which other tickets (if any) must complete first
-- **What it delivers**: the end-to-end behaviour this ticket makes work
-
-Ask only the questions needed to settle that new or changed breakdown:
-
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
-
-Obtain approval before publishing new or changed decomposition. Do not repeat this review when the same breakdown has already been explicitly approved. A draft-only request ends with the proposed tickets and any unresolved choices.
-
-### 5. Publish when authorized
+Show each ticket's title, result, and blockers. Call out material choices about scope or dependencies.
+A draft-only request ends with the proposed tickets and open decisions.
+Obtain approval before publishing a new or materially changed breakdown. Reuse approval for an unchanged breakdown.
 
 When publication to the selected tracker is requested or approved, publish the approved tickets using its configured operations:
 

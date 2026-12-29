@@ -8,13 +8,13 @@ Synthesize the current conversation and relevant codebase understanding into a s
 
 When fetching tracker context or preparing publication, read [Tracker integration](../triage/TRACKER.md) for destination, role mapping, and authorization rules. Missing tracker setup does not block a draft.
 
-## Process
+## What makes the spec ready
 
-1. Reuse existing context. Inspect relevant code only where it could change the spec's behavior or contracts. Use the project's domain glossary vocabulary and respect ADRs in the affected area.
+A reader can tell which user problem the change solves, what stays out of scope, and how to verify the agreed behavior.
+Use the applicable template sections, project vocabulary, and relevant ADRs. Check code where it could change a contract or test interface.
+Distinguish unresolved choices from decisions. Ask only when the answer materially changes scope or a contract.
 
-2. Identify the agreed contracts and test interfaces. Ask only about unresolved choices that materially affect scope or those contracts. Do not reopen settled seams or invent decisions to fill gaps.
-
-3. Write the requested spec using the applicable template sections below. Keep the problem, behavior, and scope explicit; scale the detail to the change. Return the draft, or publish it to the authorized destination when requested. Apply the configured `ready-for-agent` role only when the scope and contracts are settled enough for agent work.
+Publish only to an authorized destination when requested. The configured `ready-for-agent` role requires settled scope and contracts.
 
 Finish with the draft or published issue reference. If publication is blocked, return the completed draft and the specific remaining decision or access requirement.
 
