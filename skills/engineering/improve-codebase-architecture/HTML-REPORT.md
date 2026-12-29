@@ -1,6 +1,8 @@
 # HTML Report Format
 
-The architectural review is rendered as a single self-contained HTML file in the OS temp directory. Tailwind and Mermaid both come from CDNs. Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections). Mix the two: don't lean on Mermaid for everything, it'll start to look generic.
+The report should let a reader compare the existing and proposed boundaries without opening the code.
+Deliver one HTML file in the OS temporary directory. Inline CSS and SVG work offline.
+The example below uses CDN resources and requires network access. Use it only where external scripts are permitted.
 
 ## Scaffold
 
@@ -35,28 +37,18 @@ The architectural review is rendered as a single self-contained HTML file in the
 
 ## Header
 
-Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. No introduction paragraph. Straight into the candidates.
+Identify the repository, date, and any visual conventions the reader needs to interpret the comparison.
 
 ## Candidate card
 
 Let the diagrams show the change. Use the same project names in the diagrams and the prose.
 
-Each candidate is one `<article>`:
-
-- **Title**: short, names the deepening (e.g. "Collapse the Order intake pipeline").
-- **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate). Tag a dependency when it affects the recommendation.
-- **Files**: monospaced list, `font-mono text-sm`.
-- **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
-- **Problem**: one sentence. What hurts.
-- **Solution**: one sentence. What changes.
-- **Wins**: bullets, ≤6 words each. e.g. "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers".
-- **ADR callout** (if applicable): one line in an amber-tinted box.
-
-No paragraphs of explanation. If the diagram needs a paragraph to be understood, redraw the diagram.
+Each candidate should identify the affected files, current problem, proposed change, and concrete benefit.
+Make the recommendation strength, dependencies, and any ADR conflict easy to find beside the comparison.
 
 ## Diagram patterns
 
-Pick the pattern that fits the candidate. Mix them. Don't make every diagram look the same. Variety is part of the point.
+Use the diagram that makes the change easiest to see. Reuse a layout when it helps readers compare candidates.
 
 ### Mermaid graph (the workhorse for dependencies / call flow)
 
@@ -93,15 +85,13 @@ Before: a tree of function calls rendered as nested boxes. After: the same tree 
 
 ## Style guidance
 
-- Lean editorial, not corporate-dashboard. Generous whitespace. Serif optional for headings (`font-serif` works well with stone/slate).
-- Colour sparingly: one accent (emerald or indigo) plus red for leakage and amber for warnings.
-- Keep diagrams ~320px tall so before/after sits comfortably side by side without scrolling.
-- Use `text-xs uppercase tracking-wider` for module labels inside diagrams, so they read as schematic, not as UI.
-- The only scripts are the Tailwind CDN and the Mermaid ESM import. The report is otherwise static: no app code, no interactivity beyond Mermaid's own rendering.
+Keep labels legible and the comparison visible together where space allows.
+Use text as well as color to distinguish dependencies, warnings, and recommendations.
+Keep the report static apart from diagram rendering and styling. Do not run application code.
 
 ## Top recommendation section
 
-One larger card. Candidate name, one sentence on why, anchor link to its card. That's it.
+Link to the recommended candidate and explain why it takes priority.
 
 ## Tone
 

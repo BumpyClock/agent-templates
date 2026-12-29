@@ -39,37 +39,18 @@ Reject PRs where breadth was justified:
 - formatting/rename-only breadth,
 - one-time cleanup with no future leverage.
 
-## Verification Against Current Code
+## Evidence for an actionable cleanup
 
-Before reporting candidate as actionable, verify suspected boundary gap still exists in current code.
+PR history shows the past cost. Current source must show why the same change would still require coordination across owners.
+Account for types, tests, or lint rules that may already prevent drift.
+Omit resolved issues or mark them `Resolved`. Keep `Needs investigation` items outside the actionable backlog.
 
-1. Inspect current files that carried the amplified change.
-2. Search for current owner/contract/type/test/lint rule that may already centralize the concept.
-3. If current code fixed the issue, mark `Resolved` or omit from actionable backlog.
-4. If evidence incomplete, mark `Needs investigation`, not actionable.
-5. Include only actionable cleanups when current code still shows duplicated ownership, scattered invariant logic, weak contract, or missing guardrail.
-
-## Analysis Questions
-
-For each verified candidate:
-
-1. Intended change: single conceptual change, usually from PR title/body.
-2. Amplification evidence: which files/tests/configs/prompts/docs had to change. Cite paths.
-3. Why architectural: why this wasn't ordinary feature breadth. Name missing boundary, owner, or contract.
-4. Better architecture: smallest change making next similar PR local.
-5. Mechanical prevention: what test, type, lint, schema, or contract check catches drift next time.
-6. Deletion criterion: what temporary compatibility path should be removed once new owner exists.
+Name the smallest change that would make the next similar PR local. Explain which check could prevent drift and when any compatibility path could be removed.
 
 ## Ranking
 
-Rank by expected future leverage:
-1. Frequency likely to recur.
-2. Number of concepts/files made local by the fix.
-3. Bug risk from duplicated invariants.
-4. Simplicity of cleanup.
-5. Existence of clear mechanical prevention check.
-
-Do not over-rank speculative architecture rewrites. Prefer small owner/contract moves with obvious payoff.
+Prioritize recurring changes where a small ownership fix removes coordination or defect risk.
+Explain the expected benefit relative to implementation cost and how reliably future drift can be detected.
 
 ## Output
 

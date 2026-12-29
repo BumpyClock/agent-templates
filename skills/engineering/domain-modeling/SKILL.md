@@ -47,29 +47,16 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 
 During authorized editing, create files lazily. Create `GLOSSARY.md` when the first term is resolved, and `docs/adr/` when the first ADR is needed.
 
-## During the session
+## What a term must distinguish
 
-### Challenge against the glossary
+A reader should be able to apply the term to a concrete case and distinguish it from neighboring concepts.
+For example, if "account" could mean a Customer or a User, propose names that distinguish them.
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+Separate current behavior from intended behavior. If code cancels entire Orders but the discussion allows partial cancellation, clarify whether the rule is changing.
+Use the glossary, code, and representative scenarios to resolve ambiguity. Ask when the distinction remains consequential.
 
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Capture resolved terms
-
-Record each resolved term in the requested proposal or authorized `GLOSSARY.md` edit as it settles. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+Capture settled terms in the proposal or authorized edit using [the glossary format](./GLOSSARY-FORMAT.md).
+Keep implementation details, feature specifications, and working notes out of the glossary.
 
 ### Offer ADRs sparingly
 

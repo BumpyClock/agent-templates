@@ -3,116 +3,40 @@ name: data-structure-audit
 description: Use when the user requests a complete, read-only codebase audit of data structures, state models, algorithms, control flow, or ownership.
 ---
 
-# Data Structure Audit
+# Data structure audit
 
-Run a read-only, agent-orchestrated audit of the complete codebase. Find material simplifications in data structures, state representation, control flow, algorithms, and ownership.
+Deliver one report outside the repository showing where a simpler representation would prevent mistakes or reduce work.
+Use read-only inspection. Do not run tests, edit repository files, implement recommendations, commit, or push.
 
-Do not edit repository files. Do not run tests. Do not implement recommendations. Do not commit or push. Use read-only inspection commands only.
+## Coverage
 
-Act as the coordinator. Continue until the coverage contract is complete and independent reviewers validate the final audit.
+Account for every identifiable subsystem, including shared infrastructure, platform bridges, generated contracts, tests, and tooling where material.
+Give each a stable name or ID, an ownership boundary, and the key implementation files, public interfaces, callers, and tests that support the assessment.
+Assign cross-cutting findings to one owner and identify the affected consumers.
 
-## 1. Establish the coverage contract
+Each assessed subsystem has a recommendation or an explicit reason to skip it.
+An inaccessible or unexamined area is a coverage gap, not a skip. Do not claim a complete audit while gaps remain.
 
-Inspect the repository. Inventory every identifiable subsystem.
+## What merits a recommendation
 
-Give each subsystem:
+Show the concrete cost of the current representation and why the alternative removes it. Examples include:
 
-- a stable ID and descriptive name;
-- an exact, non-overlapping ownership boundary;
-- its key implementation files;
-- its public interfaces, major call sites, and relevant tests;
-- one status: `queued`, `in review`, `recommend`, or `skip`.
+- Related flags or nullable fields admit impossible states that a discriminated union could exclude.
+- Multiple consumers reconstruct the same domain model or enforce the same rule independently.
+- A mapping, reducer, or command model would remove repeated branches rather than move them.
+- Repeated scans dominate a real access pattern that an index could serve more efficiently.
+- Competing owners or lifecycle transitions permit stale updates.
 
-Include frontend, backend, shared infrastructure, platform bridges, generated-contract ownership, and test or tooling infrastructure when material.
+Prefer clear local code over speculative abstractions. Fewer lines or a more uniform style alone do not justify a change.
 
-Maintain one canonical audit report outside the repository. Use it as the coverage contract and include:
+## Evidence and priorities
 
-- the subsystem inventory;
-- confirmed opportunities;
-- explicit skip decisions;
-- cross-cutting patterns;
-- duplicates and superseded findings;
-- final priorities and dependencies;
-- an audit log.
+For each finding, cite current files and lines. Explain the affected behavior, proposed representation, smallest credible scope, migration risks, and confidence.
+Distinguish existing coverage from checks an implementer would need to add or run.
 
-Do not use broad catch-all rows as proof of coverage.
+Base the report on current source evidence, including any evidence supplied by reviewers.
+Resolve duplicates and conflicting interpretations. Use independent review where it would change confidence in coverage or a consequential finding.
+State what was independently validated and what remains uncertain.
 
-## 2. Run bounded subsystem reviews
-
-Delegate independent subsystems when separate context or expertise justifies the cost. Otherwise inspect directly. Give each worker an exact ownership boundary.
-
-Limit concurrency to the lanes that you can coordinate. Use one consolidated wait mechanism. Let productive workers finish. Harvest each result before you close its worker.
-
-Give each worker this brief:
-
-> Review the assigned subsystem for at most two material simplifications in its data structures, state representation, control flow, algorithms, or ownership.
->
-> Inspect its implementation, public interfaces, major call sites, and existing tests. Stay inside the assigned ownership boundary. Report cross-subsystem concerns without expanding the assigned scope.
->
-> Look for:
->
-> - scattered booleans or nullable fields that permit invalid combinations and need a state machine or discriminated union;
-> - repeated object-shape assumptions that need one shared typed model;
-> - duplicated branches that a small map, registry, reducer, or command model can remove;
-> - unclear state or behavior ownership that a small module boundary can clarify;
-> - repeated scans, transformations, or lookups that need a suitable collection or index;
-> - lifecycle, concurrency, or asynchronous states that permit stale or contradictory values.
->
-> Prefer clear local code. Do not force an abstraction.
->
-> Reject changes that provide only stylistic consistency, hypothetical extensibility, minor line-count reduction, or relocated branching.
->
-> Return at most two opportunities. Return `skip` when no opportunity meets the materiality threshold.
-
-Require this schema for every returned opportunity:
-
-- **Verdict:** `recommend` or `skip`.
-- **Evidence:** Exact file and line references.
-- **Current complexity:** Current complexity or permitted invalid states.
-- **Proposed representation:** The proposed representation and why it is simpler.
-- **Implementation scope:** The smallest credible scope, affected files, and affected interfaces.
-- **Risks:** Regression risks and migration concerns.
-- **Validation:** Existing validation and required additional validation.
-- **Confidence:** `high`, `medium`, or `low`.
-
-## 3. Validate and synthesize
-
-Validate each finding against the current repository before acceptance. Reuse source reads and evidence from the current audit.
-
-Reject, narrow, or demote a finding when it is vague, duplicated, based on incorrect semantics, or only relocates complexity.
-
-Record each skip as completed coverage. Deduplicate overlapping findings. Assign each accepted recommendation to one authoritative subsystem.
-
-Open bounded review batches until every inventory row has a final `recommend` or `skip` status.
-
-## 4. Audit the audit
-
-Use one bounded independent review to assess:
-
-1. repository coverage and missing subsystem boundaries;
-2. duplication and ownership overlap;
-3. materiality and over-abstraction;
-4. schema completeness;
-5. dependency-aware priority order.
-
-Add reviewers only for unresolved disagreement or distinct expertise. Reuse valid evidence rather than repeat completed checks.
-If independent review is unavailable, complete direct validation and report the review limit without a false independent-verification claim.
-
-If the coverage pass finds an omission, add a new subsystem row. Audit that row through the same workflow. Do not broaden a completed boundary to hide the omission.
-
-Rank final recommendations by concrete impact, confidence, implementation effort, blast radius, and prerequisites. Identify the best first implementation slices.
-
-## Completion gate
-
-Complete the audit only when:
-
-- every identifiable subsystem has a completed review;
-- every subsystem has a recommendation or explicit skip;
-- every finding has complete evidence, scope, risk, and validation fields;
-- duplicates and weak abstractions are removed;
-- priorities and dependencies are internally consistent;
-- the audit created no repository changes.
-
-Before the final response, inspect repository status. Report any pre-existing changes separately. Do not claim that this audit caused them.
-
-Return the canonical report. State the coverage result, accepted recommendations, explicit skips, review validation result, and repository status.
+Rank recommendations by impact, confidence, effort, affected consumers, and prerequisites. Identify the best first changes and why.
+Report coverage and repository status, distinguishing pre-existing changes from anything attributable to the audit.
