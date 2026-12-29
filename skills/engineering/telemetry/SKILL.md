@@ -40,9 +40,11 @@ For metrics, use counters for occurrences, gauges for current levels, and histog
 - Ordinary telemetry failures must not change the application result or block critical work. Preserve bounded buffering, retries, and shutdown flushing. Report exporter failures through rate-limited diagnostics that do not recursively use the failing exporter. Required audit records may have a different failure contract.
 - Disabled collection should avoid telemetry-only expensive work. Local debugging must respect the same sensitive-data boundaries; it is not permission to enable remote collection.
 
-## Establish the contract
+## Evidence of correct instrumentation
 
-For changed paths, assert the emitted payload and expected counts, including relevant terminal outcomes and retry or recovery cases. Check context propagation, units, and field absence as well as presence. Exercise disabled collection and transport failure when the change affects those paths.
+The emitted payload and counts should match the intended unit of measurement, including relevant terminal outcomes, retries, and recovery.
+Verify that context and units survive, required fields arrive, and excluded fields stay absent.
+Where affected, show that disabled collection and transport failure preserve the application's result.
 
 For encoded fields, serializers, exporters, schemas, routing, or collector changes, read [Payloads and delivery](references/payloads-and-delivery.md). That reference covers final-wire privacy checks, compatibility ordering, and destination evidence.
 
