@@ -92,5 +92,5 @@ The fragment assumes a `SearchView` fixture and is not a complete test.
 For randomized scheduler failures, preserve the reported seed and the repository's reproduction command.
 Use the test macro's iteration controls when applicable, not Rust's test-thread count.
 
-Sources: [test context source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/app/test_context.rs),
-[executor source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/executor.rs).
+Sources: [test context source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/app/test_context.rs),
+[executor source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/executor.rs).

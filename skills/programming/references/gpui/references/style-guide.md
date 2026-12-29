@@ -62,7 +62,6 @@ A stored callback that render never installs is not an implemented interaction.
 Disabled behavior must govern keyboard and action activation as well as mouse callbacks.
 Keep selected state separate from disabled state unless the product contract explicitly connects them.
 
-For a new public component, use [new components](new-component.md).
 For layout and theme behavior, use [layout](layout-and-style.md).
 
 Sources: [RenderOnce API](https://docs.rs/gpui/latest/gpui/trait.RenderOnce.html),

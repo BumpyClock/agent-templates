@@ -16,4 +16,4 @@ A simulated window test does not establish native platform behavior or visual qu
 - For test selection, use [component contracts](component-test-rules.md).
 - For focused commands and runtime examples, use [test execution](test-examples.md).
 
-Source: [GPUI test context source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/app/test_context.rs).
+Source: [GPUI test context source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/app/test_context.rs).

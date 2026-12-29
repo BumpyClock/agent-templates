@@ -20,4 +20,4 @@ Treat closed windows and released entities as possible outcomes of delayed work.
 For ownership constraints, use [entities](entity.md).
 For receiver-specific task APIs, use [async](async.md).
 
-Source: [GPUI context source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/app/context.rs).
+Source: [GPUI context source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/app/context.rs).

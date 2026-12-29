@@ -17,7 +17,6 @@ For a modal, preserve the intended focus scope and restore focus when the modal 
 Check keyboard activation, reverse traversal, and a visible focus indicator when those behaviors change.
 Use focus-within semantics when a container must remain active while a descendant has focus.
 
-For action dispatch, use [actions](actions.md).
 For window-dependent checks, use [tests](test.md).
 
 ## Persistent focus target example
@@ -60,4 +59,4 @@ A replaced or closed parent view must not receive stale focus restoration.
 
 Source: [GPUI 0.2.2 FocusHandle](https://docs.rs/gpui/0.2.2/gpui/struct.FocusHandle.html).
 
-Source: [GPUI window and focus implementation](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/window.rs).
+Source: [GPUI window and focus implementation](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/window.rs).

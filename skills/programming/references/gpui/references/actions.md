@@ -48,5 +48,5 @@ Use `cx.propagate()` when the ancestor should also receive an unhandled action.
 
 Source: [GPUI 0.2.2 action propagation](https://docs.rs/gpui/0.2.2/gpui/struct.App.html#method.propagate).
 
-Sources: [GPUI key dispatch](https://github.com/zed-industries/zed/blob/main/crates/gpui/docs/key_dispatch.md),
+Sources: [GPUI key dispatch](https://github.com/zed-industries/gpui/blob/main/crates/gpui/docs/key_dispatch.md),
 [action API](https://docs.rs/gpui/latest/gpui/trait.Action.html).

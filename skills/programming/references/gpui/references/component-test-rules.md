@@ -6,5 +6,3 @@ Relevant contracts can include disabled actions, focus transitions, event delive
 Test a builder option when option interactions enforce a public contract.
 Do not add tests that only repeat independent property assignments.
 Use an event-level check when callback dispatch is the behavior at risk.
-
-For context selection, use [GPUI tests](test.md).

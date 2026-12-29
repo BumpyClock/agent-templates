@@ -21,4 +21,4 @@ For a performance claim, use the project's benchmark or a representative runtime
 An arbitrary elapsed-time assertion in a unit test is not a portable performance threshold.
 
 For runnable test examples, inspect the matching revision's
-[test context source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/app/test_context.rs).
+[test context source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/app/test_context.rs).

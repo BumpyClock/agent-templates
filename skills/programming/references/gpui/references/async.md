@@ -72,4 +72,4 @@ Source: [GPUI 0.2.2 Context::spawn](https://docs.rs/gpui/0.2.2/gpui/struct.Conte
 
 Sources: [Task API](https://docs.rs/gpui/latest/gpui/struct.Task.html),
 [Context API](https://docs.rs/gpui/latest/gpui/struct.Context.html),
-[executor source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/executor.rs).
+[executor source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/executor.rs).

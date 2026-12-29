@@ -32,7 +32,7 @@ Preserve the application's chosen component library and architecture.
 
 ## Sources
 
-- [GPUI source and examples](https://github.com/zed-industries/zed/tree/main/crates/gpui) describe upstream APIs.
+- [GPUI source and examples](https://github.com/zed-industries/gpui/tree/main/crates/gpui) describe upstream APIs.
 - [Published GPUI API](https://docs.rs/gpui/latest/gpui/) describes the published crate, not every Git revision.
 - [GPUI Component documentation](https://longbridge.github.io/gpui-component/) applies only to that library.
 

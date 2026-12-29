@@ -41,4 +41,4 @@ Keep child layout identifiers with their corresponding children when custom layo
 For an overlapping element, test which target receives input as well as which element appears on top.
 
 Sources: [Element API](https://docs.rs/gpui/latest/gpui/trait.Element.html),
-[element source](https://github.com/zed-industries/zed/blob/main/crates/gpui/src/element.rs).
+[element source](https://github.com/zed-industries/gpui/blob/main/crates/gpui/src/element.rs).

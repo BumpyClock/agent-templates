@@ -59,5 +59,4 @@ Observation does not replace ownership of the source model.
 | Refer without retention | `entity.downgrade()` |
 | Compare entity identity rather than contents | `entity.entity_id()` |
 
-Sources: [ownership and data flow](https://docs.rs/gpui/latest/gpui/_ownership_and_data_flow/index.html),
-[Entity API](https://docs.rs/gpui/latest/gpui/struct.Entity.html).
+Source: [Entity API](https://docs.rs/gpui/latest/gpui/struct.Entity.html).
