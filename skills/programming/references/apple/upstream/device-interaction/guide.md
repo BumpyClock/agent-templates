@@ -142,7 +142,7 @@ The `interactionCommand` parameter accepts a command syntax:
 - `"r select"` - tvOS: press Select on the focused element
 - `"r home"` - tvOS: go to the Home screen
 
-## Interaction workflow
+## Evidence of an interaction
 
 Capture the hierarchy and screenshot before interaction when current state or target identity is uncertain. After an action or coherent action sequence, capture again to verify the expected result. For complex components such as toggles, inspect nested elements such as `Switch` or `Slider`; a nearby element may not be the actual control.
 
@@ -156,14 +156,13 @@ tvOS is **focus-based**: there is no touchscreen, so coordinate taps/swipes do n
 
 - Read the hierarchy to see all focusable elements and which one is marked `Focused`.
 - Move focus toward the target with `r up`/`r down`/`r left`/`r right`, then activate it with `r select`. Use `r menu` to go back.
-- **Chain multiple presses in one command and capture once**, rather than capturing after every single press. The hierarchy lists element order, so compute how many steps to the target and send them together, e.g. `r right r right r right`, then capture to confirm focus landed.
+- When the focus path is predictable, a chain such as `r right r right r right` can reach the target. Confirm focus before activation.
 
 ## Timing and Retries
 
-- **App launch**: After starting a session, the app may take a few seconds to load. Capture the hierarchy and check it has meaningful UI elements before interacting. If the hierarchy is mostly empty or shows a launch screen, capture again before proceeding.
-- **After interaction**: If a tap or swipe doesn't produce the expected change, recapture the hierarchy and retry the interaction once (the element may have shifted during an animation). If it still fails after one retry, report the failure rather than retrying indefinitely.
-- **Loading states**: If the hierarchy shows a spinner or loading indicator, capture again after a brief pause. Do not interact with elements that are still loading.
-- **Performance**: Avoid adding wait delays that might slow down the process. Tools are designed to complete once animations are done.
+Use a visible, ready control as evidence that loading has finished. A launch screen or spinner is not a failed interaction.
+If the expected change is missing, inspect the current state. Retry only when the action is safe to repeat and there is evidence of a transient problem, such as a moving target.
+Bound retries and report persistent failures. Do not repeat an action with an uncertain side effect.
 
 ## Judging Success vs Failure
 
@@ -177,7 +176,6 @@ When verifying, distinguish between these categories:
 
 ## Error Handling
 
-- If application is not visible, retry once, as this might be caused by a slow device.
 - If tap target unclear, re-read hierarchy data for correct hitPoint coordinates.
-- You can inspect runtime logs to troubleshoot. If you suspect timing bugs, add temporary `print` statements in the relevant code and remove them afterward.
+- Use runtime logs to investigate timing. Temporary instrumentation requires edit permission and should not remain after diagnosis.
 - Report observed issues, the affected interaction, and any remaining execution limits.

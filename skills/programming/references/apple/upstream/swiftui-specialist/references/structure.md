@@ -2,13 +2,11 @@
 
 A view is SwiftUI's unit of invalidation. When something changes, SwiftUI re-runs the body of the smallest enclosing view that depends on what changed. Factoring affects performance (not just readability), and `init` runs much more often than people expect. For what data each view should take as input and how that affects invalidation, see `dataflow.md`.
 
-When building a new view with distinct sections — a header, a list, a footer, sidebar + main, content + counter, or any multi-region layout — declare each section as its own `struct` conforming to `View`. Do **not** factor sections as `private var` computed properties or `@ViewBuilder` helper methods on the parent. The sections below explain why and show the AVOID/PREFER patterns.
+## Limit updates to affected sections
 
-## Always use separate `View` types for sections, not computed properties
-
-Long `var body` implementations are hard to read, but the more important problem is that everything inside the same body is part of the same invalidation boundary. When any input to a view changes, SwiftUI re-evaluates the entire body — every conditional, every modifier chain, every string interpolation — even if only one small leaf actually depends on what changed.
-
-Factor large bodies into individual `View` types, not into computed properties or `@ViewBuilder` helper functions. A computed property is inlined into the enclosing view's body; it does not introduce its own invalidation boundary, so it does not reduce update cost. A separate `View` type with explicit, narrow inputs invalidates only when those inputs change.
+When sections depend on different state, separate `View` types with narrow inputs let SwiftUI skip work for unchanged sections.
+A computed property or `@ViewBuilder` helper can improve readability, but it does not create an independent invalidation boundary.
+In the example below, expanding the details should not require rebuilding the header and footer.
 
 ```swift
 // AVOID: Computed properties look like factoring but share the parent's

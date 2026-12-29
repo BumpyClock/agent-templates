@@ -6,7 +6,7 @@ UIKit apps must adopt scene-based lifecycle (`UISceneDelegate`) to function corr
 
 **As of iOS 27, scene lifecycle is required.** Apps built against the iOS 27 SDK that haven't adopted it crash at launch.
 
-**What this task does:** Migrates from `UIApplicationDelegate`-only lifecycle to `UISceneDelegate`-based lifecycle in 3 sequential steps.
+The app delegate keeps process-wide setup. Each scene owns its window and receives the lifecycle events for its UI.
 
 **Cross-reference:** Resolves `UIWindow(frame: UIScreen.main.bounds)` TODOs from [uiscreen-task.md](uiscreen-task.md). After migration, use `UIWindow(windowScene:)` instead.
 
@@ -16,19 +16,10 @@ UIKit apps must adopt scene-based lifecycle (`UISceneDelegate`) to function corr
 
 ## Detection
 
-**Migration needed** (proceed with all steps):
-- `UIApplicationSceneManifest` key missing from Info.plist, AND
-- No `configurationForConnecting` implementation in AppDelegate, AND
-- No class conforming to `UIWindowSceneDelegate` found
-
-**Already migrated** (STOP):
-- `UIApplicationSceneManifest` exists in Info.plist with `UISceneConfigurations`, OR
-- A class conforming to `UIWindowSceneDelegate` exists
-
-**Partial migration** (complete the missing steps; ask only when existing scene code conflicts with the intended lifecycle):
-- Scene manifest exists but `UISceneConfigurations` empty/missing
-- `configurationForConnecting` exists but no `SceneDelegate` class
-- `SceneDelegate` exists but lifecycle methods not moved from AppDelegate
+A complete migration connects the app's scene manifest to a working delegate through static or dynamic configuration.
+The app opens the expected window and handles foreground and background transitions once per scene.
+An existing delegate class alone does not establish this. A dynamic configuration can work without a static `UISceneConfigurations` list.
+Preserve working pieces and address only missing behavior. Ask if the intended lifecycle is unclear.
 
 | What to search | Pattern |
 |----------------|---------|
@@ -39,32 +30,25 @@ UIKit apps must adopt scene-based lifecycle (`UISceneDelegate`) to function corr
 
 ---
 
-## Scope & Automation Level
+## Scope
 
-| Action | Level |
-|--------|-------|
-| Add `UIApplicationSceneManifest` to Info.plist | **Auto-fix** |
-| Create `SceneDelegate` boilerplate | **Auto-fix** |
-| Move `UIWindow` creation to scene delegate | **Auto-fix** |
-| Move 4 lifecycle methods (all four together) | **Auto-fix** |
-| Choose Info.plist vs dynamic configuration | Preserve the project pattern; ask if a consequential choice remains |
-| Split `didFinishLaunchingWithOptions` (one-time vs per-scene) | Trace ownership; ask when intended lifecycle behavior is unclear |
-| Add `SceneDelegate.swift` to `.pbxproj` | **Auto-fix** |
-| URL handling / user activity / notification migration | **TODO** |
+The app target must compile its scene delegate. Include project membership changes if needed.
+Keep single-window apps single-window. Do not add external display support.
+Flag unresolved URL, user activity, or notification handling rather than silently changing those flows.
 
-**Out of scope:** Multiple window support (`UIApplicationSupportsMultipleScenes` set to `false`), external display support.
-
-**Do not repurpose a scene-lifecycle diff to swap an unrelated `UIScreen.mainScreen` reference.** When the active task is the scene-lifecycle migration but the file also happens to contain a `UIScreen.mainScreen` use that is NOT part of `UIWindow(frame: UIScreen.main.bounds)` (which Step 2 legitimately resolves), leave that `UIScreen.mainScreen` reference for the UIScreen task. Do not, for example, substitute `self.view` (a view controller's view) for an unrelated screen reference, or swap `[UIScreen mainScreen].scale` to `traitCollection.displayScale` while doing scene-lifecycle work. If the scene-lifecycle migration genuinely cannot be applied to this file (no AppDelegate lifecycle methods, already migrated, etc.), report "skipped: [reason]" — do not produce a diff that swaps an unrelated UIScreen usage to look like progress was made.
+Window creation with `UIWindow(frame: UIScreen.main.bounds)` is part of this migration.
+Leave unrelated `UIScreen.mainScreen` uses, such as display scale calculations, unchanged.
+If no migration applies, explain why rather than making unrelated edits.
 
 ---
 
-## Step 1: Add Scene Manifest to Info.plist
+## Scene configuration
 
-This step must complete before Step 2. The scene manifest activates the scene lifecycle system; without it, the system ignores `SceneDelegate` entirely.
+The scene manifest in `Info.plist` activates the scene lifecycle. Without it, the system ignores `SceneDelegate`.
 
 Use the project's existing scene-configuration pattern. For a new configuration, prefer the static form unless dynamic selection is needed; ask when that choice changes requested behavior.
 
-### 1A: Static Configuration (Info.plist) — Default
+### Static configuration in Info.plist
 
 Add `UIApplicationSceneManifest` to the app's Info.plist:
 
@@ -93,7 +77,7 @@ Add `UIApplicationSceneManifest` to the app's Info.plist:
 
 For programmatic root VC setup (no storyboard), omit the `UISceneStoryboardFile` key.
 
-### 1B: Dynamic Configuration (Code in AppDelegate) — Alternative
+### Dynamic configuration in AppDelegate
 
 Info.plist still needs a minimal manifest (without `UISceneConfigurations`):
 
@@ -118,16 +102,15 @@ For multiple scene roles, check `connectingSceneSession.role` to return the appr
 
 ---
 
-## Step 2: Create SceneDelegate
+## SceneDelegate and window ownership
 
-Requires Step 1 complete. The scene manifest must reference the delegate class.
+The selected scene configuration must reference the delegate class.
 
-### 2A: Storyboard-Based App
+### Storyboard-based app
 
 System handles window creation. SceneDelegate only needs the `window` property:
 
 ```swift
-// TODO: Modernization - Add SceneDelegate.swift to the Xcode project's Compile Sources build phase.
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -135,12 +118,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 ```
 
-### 2B: Programmatic Root View Controller
+### Programmatic root view controller
 
 Move window creation from AppDelegate to scene delegate:
 
 ```swift
-// TODO: Modernization - Add SceneDelegate.swift to the Xcode project's Compile Sources build phase.
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -159,11 +141,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 ---
 
-## Step 3: Relocate Lifecycle Methods
+## Lifecycle ownership
 
-Requires Step 2 complete.
-
-### 3A: 1:1 Method Mappings
+### Lifecycle callbacks
 
 | AppDelegate | SceneDelegate |
 |-------------|---------------|
@@ -178,16 +158,16 @@ Copy the method body unchanged; replace the `UIApplication` parameter with `UISc
 
 If the body calls helpers defined on AppDelegate, move them to SceneDelegate or to a shared utility. Accessing via `UIApplication.shared.delegate` is least preferred.
 
-### 3B: `didFinishLaunchingWithOptions`
+### `didFinishLaunchingWithOptions`
 
 This method can mix one-time app setup and per-scene UI setup.
 Trace the affected state and callers to determine ownership. Ask when the intended lifecycle cannot be established from the request and source.
 
 **Stays in AppDelegate:** Analytics, database setup, push notifications, SDK initialization, global config.
 
-**Moves to SceneDelegate `scene(_:willConnectTo:options:)`:** UIWindow creation, root VC setup, `makeKeyAndVisible()`, UI appearance config, state restoration. Window creation uses `UIWindow(windowScene:)` as shown in Step 2.
+**Moves to SceneDelegate `scene(_:willConnectTo:options:)`:** UIWindow creation, root VC setup, `makeKeyAndVisible()`, UI appearance config, state restoration. Programmatic window creation uses `UIWindow(windowScene:)`.
 
-### 3C: Remove `window` Property from AppDelegate
+### Window access
 
 After migration, `window` belongs on `SceneDelegate`. Remove `var window: UIWindow?` from AppDelegate. Search for and replace references: `appDelegate.window`, `(UIApplication.shared.delegate as? AppDelegate)?.window` → scene-appropriate access (e.g., `view.window`).
 

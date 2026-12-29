@@ -37,7 +37,7 @@ Outside this task's auto-fix scope. When encountering `supportedInterfaceOrienta
 
 ---
 
-## Step 1: Classify the Purpose
+## Layout intent
 
 | Category | How to recognize | Replacement approach |
 |----------|-----------------|---------------------|
@@ -47,7 +47,7 @@ Outside this task's auto-fix scope. When encountering `supportedInterfaceOrienta
 
 ---
 
-## Step 2: Apply the Correct Replacement
+## Replacements by intent
 
 ### Pattern 1: Constrained Space → Size Class
 

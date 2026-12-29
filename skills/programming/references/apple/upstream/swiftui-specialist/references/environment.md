@@ -901,7 +901,8 @@ struct DocumentArea: View {
 }
 ```
 
-**Choosing between A, B, and C:** Run the diagnostic above first. If readers contain a sentinel check, pick **Option C** and rewrite the readers to use `if let` — fixing the unstable default *and* removing the sentinel design. If readers always use the value as a real instance (no absence checks, no comparisons against magic defaults), the default itself is semantically a real value — pick **Option A** when you want to keep `@Entry` syntax and the default expression is short, or **Option B** when the manual `EnvironmentKey` pattern reads more clearly (typically when the default is complex, used from multiple places, or benefits from living on the key type rather than inline on the `@Entry` declaration). Don't list A/B/C as parallel choices and leave the pick to the reader — make the call based on what the readers actually do.
+Choose the default that matches how readers use the value. If a sentinel means "absent", an optional default (C) lets readers express that with `if let`.
+If readers need a real instance, a short default can keep `@Entry` syntax (A). A manual `EnvironmentKey` (B) can make a complex or shared default easier to understand.
 
 ## Unused @Environment Reads
 

@@ -771,7 +771,9 @@ Toggle("Play", isOn: $model.isPlaying)
 
 When defining custom environment, transaction, container, or focused values, always prefer to use `@Entry` to reduce boilerplate code and avoid mistakes.
 
-`@Entry` requires a stable default — one whose expression returns the same result on every read. See `environment.md` under "Unstable Environment Default Values" for the full rule, the unstable shapes to avoid (`Model()`, `Date()`, `UUID()`, fresh allocations, captured runtime values), and the three fix shapes (Option A: `static let` backing; Option B: manual `EnvironmentKey` with `static let defaultValue`; Option C: optional with `nil` default). The same rule applies to `@Entry` on `Transaction`, `ContainerValues`, and `FocusedValues`. Stable default shapes that don't need any of those fixes include literals (`"home"`, `0`, `true`), enum cases with no associated values (`.standard`), `nil` for an optional, and references to a stable instance (a `static let`, a module-level `let`, or a struct that captures one). When reviewing or writing an `@Entry` declaration, check the default expression against this rule before doing anything else.
+An `@Entry` default should return the same value or instance on repeated reads. This also applies to `Transaction`, `ContainerValues`, and `FocusedValues`.
+Literals, simple enum cases, `nil`, and references to a stable instance already meet this condition.
+For defaults that allocate a model or generate a new date or UUID on each read, see "Unstable Environment Default Values" in `environment.md`.
 
 Create custom environment, transaction and container values by extending the relevant structures with new properties and attaching the `@Entry` macro to the variable declarations:
 

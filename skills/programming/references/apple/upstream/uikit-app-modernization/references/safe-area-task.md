@@ -26,37 +26,35 @@ For each candidate, read the surrounding context to confirm the literal really i
 
 ---
 
-## Rules
+Use the applicable guidance below for confirmed layout issues. A review reports findings without changing code.
 
-You are updating a UIKit codebase to properly account for modern layout margins and safe areas. Audit the code and apply the following changes:
-
-## 1. Replace deprecated layout guides
+## Deprecated layout guides
 
 - Replace all uses of `topLayoutGuide` and `bottomLayoutGuide` with `view.safeAreaLayoutGuide`. For example:
     - `topLayoutGuide.bottomAnchor` → `safeAreaLayoutGuide.topAnchor`
     - `bottomLayoutGuide.topAnchor` → `safeAreaLayoutGuide.bottomAnchor`
 
-## 2. Fix hardcoded status bar / navigation bar offsets
+## Status bar and navigation bar offsets
 
 - Remove hardcoded values like `20`, `44`, `64`, `88`, `34`, `49`, `83` used as top/bottom insets to account for status bars, navigation bars, tab bars, or home indicators. Replace with constraints to `safeAreaLayoutGuide` or use `safeAreaInsets` when doing manual layout in `layoutSubviews`.
 
-## 3. Constrain to safe area instead of superview edges
+## Safe area and superview edges
 
 - When a view should not underlap bars or device insets, pin to `safeAreaLayoutGuide` anchors instead of the superview's edges.
 - When a view SHOULD extend under bars (e.g., background fills, scroll views), pin edges to superview but use `contentInsetAdjustmentBehavior = .automatic` or set `contentInset` from `safeAreaInsets` as appropriate.
 
-## 4. Use directional layout margins
+## Directional layout margins
 
 - Replace `layoutMargins` (UIEdgeInsets) with `directionalLayoutMargins` (NSDirectionalEdgeInsets) to support RTL layouts.
 - Where views should respect the system minimum margins, ensure `viewRespectsSystemMinimumLayoutMargins` is not set to `false` without good reason.
 - Use `layoutMarginsGuide` for content that should be inset from the edges by the system-standard amount.
 
-## 5. Handle `safeAreaInsets` in manual layout
+## `safeAreaInsets` in manual layout
 
 - In any `layoutSubviews` or manual frame calculation, replace hardcoded inset values with `safeAreaInsets` from the relevant view.
 - In `viewSafeAreaInsetsDidChange`, trigger layout updates if needed.
 
-## 6. Remove assumptions about safe area inset symmetry and hardware placement
+## Asymmetric insets and hardware placement
 
 - Do NOT assume left and right safe area insets are equal. On devices in landscape with a sensor housing (e.g., iPhone with Dynamic Island), only one side has a nonzero horizontal inset. Apply each edge's inset independently using `safeAreaInsets.left` and `safeAreaInsets.right` (or the leading/trailing anchors of `safeAreaLayoutGuide`).
 - Do NOT assume top and bottom safe area insets are equal or that one can be derived from the other. The top inset (status bar, Dynamic Island) and the bottom inset (home indicator) are independent values that vary by device and orientation.
@@ -70,12 +68,12 @@ You are updating a UIKit codebase to properly account for modern layout margins 
     - Assuming the notch/Dynamic Island is always on the top edge
 - Each edge must read its own corresponding inset value.
 
-## 7. UIScrollView considerations
+## UIScrollView considerations
 
 - Prefer `contentInsetAdjustmentBehavior = .automatic` over manually setting `contentInset` from safe area values.
 - When using `adjustedContentInset`, do not also manually add safe area insets (this double-insets).
 
-## 8. Preserve existing visual behavior
+## Visual compatibility
 
 - Do NOT change layouts that are intentionally edge-to-edge (backgrounds, media players, maps). Only adjust content that should respect safe areas.
 - When in doubt, match the existing visual behavior — the goal is correctness on modern devices, not a redesign.

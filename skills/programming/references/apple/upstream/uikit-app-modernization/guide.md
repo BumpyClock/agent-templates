@@ -15,13 +15,11 @@ Select the task reference that matches the requested behavior rather than applyi
 - Ask when the correct replacement depends on an unresolved behavior or compatibility decision. A mechanical substitution does not need a separate approval or reviewer.
 - Leave a TODO only when it usefully records deferred in-scope work. State the blocker and intended replacement without duplicating an existing annotation.
 
-## Workflow
+## Migration outcome
 
-1. Locate the requested APIs and their affected consumers. Inspect class hierarchy, available context, and whether derived values are cached.
-2. Apply the selected reference's replacement and supporting changes within scope. Use small coherent batches when the migration is large.
-3. Check the affected behavior and account for remaining occurrences. Dead code, required bridges, already-migrated code, and blocked sites can remain unchanged; report the reason rather than force a diff.
-
-Completion means the requested behavior uses the intended context, supported consumers still work, and unresolved migration limits are explicit.
+Affected consumers use the correct context for their class and lifecycle, including cached values.
+Verify supported callers still work. Explain any remaining deprecated uses that affect the migration, including required bridges and blocked sites.
+Dead or already migrated code needs no edit.
 
 ## Task registry
 
