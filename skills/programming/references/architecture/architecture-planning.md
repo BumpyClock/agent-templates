@@ -1,9 +1,7 @@
 # Architecture planning
 
 Use for decisions that span components: new services or stores, data ownership, cross-module contracts, or sequencing of prerequisites.
-For one module's interface or ownership, use [codebase design](../../../engineering/codebase-design/SKILL.md).
-
-Use [Foundational Thinking](../../../pstack/principle-foundational-thinking/SKILL.md) when dependent work needs a shared prerequisite.
+For one module's interface or ownership, use [Module design](../../../pstack/principles/references/module-design.md).
 
 ## Workflow
 

@@ -3,7 +3,7 @@ references/write-tests.md coverage-theater and mock/test-only-method content der
 systematic-debugging/guide.md feedback-loop, minimise, ranked-falsifiable-hypotheses, tagged-instrumentation, and cleanup structure adapted from: https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md (MIT, Matt Pocock)
 references/write-tests.md mutation-check idea adapted from superpowers writing-good-tests.md (above); tautological/horizontal-slicing framing cross-checked against: https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md (MIT, Matt Pocock)
 references/workflows/feature.md, references/performance/, and evals/README.md adapt the selected Poteto playbooks from this repository.
-Former principle references and the embedded API-migration and root-cause principles now live as standalone skills under ../pstack/principle-*/.
+The former standalone principles are consolidated in ../pstack/principles/ and the programming guidance here.
 Their upstream revision, local adaptations, and extraction history are recorded in ../pstack/attribution.txt.
 Concepts summarized, no text copied: David Agans "Debugging: The 9 Indispensable Rules" (check the plug, fresh view); Google Testing Blog "Change-Detector Tests Considered Harmful" (term).
 
@@ -13,17 +13,16 @@ License: MIT, Copyright (c) 2026 Lauren Tan. Full notice: ../pstack/LICENSE.txt.
 
 Upstream import map, relative to pstack/skills:
 - references/workflows/feature.md adapts poteto-mode/playbooks/feature.md.
-- references/refactoring/clean-refactoring.md adapts poteto-mode/playbooks/refactoring.md and links to the standalone API-migration principle.
+- references/refactoring/clean-refactoring.md adapts poteto-mode/playbooks/refactoring.md.
 - references/performance/{perf-issue,runtime-forensics,trace-forensics}.md adapt the corresponding poteto-mode/playbooks/*.md.
 - evals/README.md adapts poteto-mode/playbooks/eval.md.
 - systematic-debugging/guide.md links to the standalone root-cause principle for failure-pattern and stale-persistent-state guidance.
 - references/languages/typescript-patterns.md adapts typescript-best-practices/SKILL.md and its references/patterns.md.
 
-These are local adaptations, not verbatim mirrors. Standalone principles retain conditional advice and counterexamples.
+These are local adaptations, not verbatim mirrors. The principles skill retains conditional advice and counterexamples.
 Existing performance and evaluation workflows already cover upstream mechanisms. Stale links to the deleted verification guide were removed.
 Keep authorization, public compatibility, mutation checks, and evidence limits. Do not restore mandatory delegation, model choices, Cursor-only tools, automatic commits/PRs, or compulsory test additions.
 Upstream names the new premise principle "attack-the-premise", not "attach-the-premise".
 
 Removed since the entries above were written: systematic-debugging/ (2026-10-16), references/write-tests.md, and evals/README.md. Their attribution lines are kept as history.
-Defect diagnosis now routes to ../pstack/principle-fix-root-causes/.
 references/gpui/legacy/ and references/languages/{go,swift-ios,typescript-frontend}.md were removed on 2026-11-15; the frontend security notes moved to references/web-development.md.

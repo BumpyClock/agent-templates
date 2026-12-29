@@ -23,7 +23,6 @@ For a supplied capture without live access, use [trace forensics](trace-forensic
    Record source-map or symbol gaps instead of an invented source location.
    This step ends with cited observations and separate causal hypotheses.
 4. Distinguish competing causes with a bounded check when safe and authorized.
-   Use [Fix Root Causes](../../../pstack/principle-fix-root-causes/SKILL.md) to select the check.
    Prefer existing observations or a controlled reproduction over a live mutation.
    For a permitted intervention, state its prediction, affected scope, recovery procedure, and stop condition before execution.
    This step ends with supporting evidence, contradictory evidence, or a named uncertainty.
@@ -57,5 +56,4 @@ A retained object identifies reachability, not necessarily a leak.
 An intervention supports causality only to the extent that its controls exclude competing explanations.
 State those controls and their limits.
 
-For an authorized correction, continue with [Fix Root Causes](../../../pstack/principle-fix-root-causes/SKILL.md) or the [performance workflow](perf-issue.md).
-Otherwise, stop at the report.
+Stop at the report unless a correction is authorized.

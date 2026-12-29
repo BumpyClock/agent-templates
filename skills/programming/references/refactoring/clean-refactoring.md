@@ -9,11 +9,10 @@ Core rule: refactoring replaces the old shape with the simpler shape the codebas
 
 1. Establish the behavior contract and relevant evidence before structural edits. Include outputs, errors, side effects, and required compatibility.
 2. Identify the concept, current owners, and consumers. Include configuration, documentation, and string-based references where they can affect behavior.
-3. Choose the target owner and representation. Use [Redesign from First Principles](../../../pstack/principle-redesign-from-first-principles/SKILL.md) when new constraints expose repeated exceptions.
-4. Move consumers in coherent behavior-preserving units. Use [Migrate Callers Then Delete Legacy APIs](../../../pstack/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) when one interface replaces another.
+3. Choose the target owner and representation.
+4. Move consumers in coherent behavior-preserving units.
 5. Assess the result through affected consumers against the behavior contract. Account for stale references and any retained bridge.
 
-Use [Subtract Before You Add](../../../pstack/principle-subtract-before-you-add/SKILL.md) when a bounded removal simplifies the requested change.
 For a discovered defect or new behavior, separate that work from the refactor contract.
 
 ## Rules

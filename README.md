@@ -186,17 +186,15 @@ known secret formats, machine-local state, symlinks, and URLs outside the review
 public allowlist. It prints locations, not suspect values. Review new source
 constants too; pattern checks cannot prove the absence of every possible secret.
 
-### Standalone principles
+### Engineering principles
 
-The 23 `principle-*` skills under `skills/pstack/` are independently discoverable.
-They no longer live inside `programming` as reference files or embedded sections.
-The linker exposes each principle by its directory name, such as `principle-model-the-domain`.
-Copilot keeps these directories under `pstack`; Claude and Cursor expose them at the skill root.
-Programming workflows link to the relevant principle without loading the complete set.
+The [principles skill](skills/pstack/principles/SKILL.md) replaces the standalone principle skills.
+Its 13 triggers pair each situation with a decision. Workflows can link directly to the
+references for diagnosis, measurement, [module design](skills/pstack/principles/references/module-design.md), and testing.
 
-These skills preserve local guidance and incorporate applicable upstream changes.
-[The attribution record](skills/pstack/attribution.txt) identifies the reviewed revision and local differences.
-Run the linker after adding these skills to expose them to installed tools.
+Run the linker to refresh installed skill links. Copilot keeps `principles` under `pstack`;
+Claude and Cursor expose it at the skill root.
+[The attribution record](skills/pstack/attribution.txt) tracks upstream sources and local changes.
 
 ## Platform Support
 

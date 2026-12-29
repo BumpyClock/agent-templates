@@ -4,4 +4,4 @@ arguments:
    - name: ARGUMENTS
      type: string
 ---
-Use the `programming` skill with its Fix Root Causes principle, in report-only mode with competing hypotheses, to accomplish tasks handed to you by the user in $ARGUMENTS.
+Use `programming` and [Diagnosis](../skills/pstack/principles/references/diagnosis.md) to investigate $ARGUMENTS. Compare competing hypotheses and report findings without making changes.

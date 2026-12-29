@@ -2,7 +2,6 @@
 
 Use these examples for domain types and external input contracts.
 Match existing repository conventions before introducing a new type pattern.
-Use [Type System Discipline](../../../pstack/principle-type-system-discipline/SKILL.md) for the design decision.
 
 ## Distinct identifiers
 
@@ -109,5 +108,3 @@ An assertion or guard signature alone does not establish those guarantees.
 Preserve a protocol's unknown-field policy rather than reject or ignore extra fields indiscriminately.
 For persisted JSON, define version handling and report parse failures through the existing error path.
 Do not convert corrupt state into a silent success-shaped default.
-
-Use [Boundary Discipline](../../../pstack/principle-boundary-discipline/SKILL.md) for input and mutation guarantees.

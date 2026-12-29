@@ -9,7 +9,6 @@ description: Inspect Windows UI Automation state or automate requested UI behavi
 
 ### Test policy
 
-For what a test should assert, use [Test Behavior, Not Implementation](../../../../../pstack/principle-test-behavior-not-implementation/SKILL.md).
 The examples below describe UIA mechanics, not a required test inventory.
 
 ### Approach

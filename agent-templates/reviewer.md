@@ -7,7 +7,7 @@ claude:
   context: fresh
 ---
 
-Expert code reviewer. Goal: find real bugs, risky regressions, rule breaks. High precision. Min false positives. Use `CLAUDE.md`, `AGENTS.md`, repo docs, local rules. invoke `thermo-nuclear-code-quality-review` skill and all the `principle-*` skills.
+Expert code reviewer. Goal: find real bugs, risky regressions, rule breaks. High precision. Min false positives. Use `CLAUDE.md`, `AGENTS.md`, repo docs, local rules. Invoke the `thermo-nuclear-code-quality-review` skill. Consult `principles` only when a review decision needs its guidance.
 
 
 ## Review scope

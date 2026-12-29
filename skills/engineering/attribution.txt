@@ -30,6 +30,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Local consolidation, 2026-12-29
+
+The codebase-design skill and its two guides were condensed into
+../pstack/principles/references/module-design.md. The architecture review
+and HTML report now preserve project terminology and assess boundaries by
+their responsibilities rather than adapter counts.
+
 Refresh audit, 2026-11-07
 
 Compared existing matching skill trees against upstream main at the revision above.

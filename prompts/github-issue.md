@@ -11,7 +11,7 @@ arguments:
 Please get the details for the following issue(s): $ISSUE_NUMBER
 
 
-Use `programming` for coding and delegation guidance, and the [Fix Root Causes principle](../skills/pstack/principle-fix-root-causes/SKILL.md) when the cause needs investigation. When the user or repository requires test-first development, use the [test-behavior principle's TDD loop](../skills/pstack/principle-test-behavior-not-implementation/SKILL.md#test-driven-development).
+Use `programming` for coding guidance. Consult [Diagnosis](../skills/pstack/principles/references/diagnosis.md) when the cause needs investigation. When the user or repository requires test-first development, use the [TDD loop](../skills/pstack/principles/references/testing.md#test-driven-development).
 
 Fetch issue $ISSUE_NUMBER with the available GitHub tools.
 For `all`, `all issues`, or no argument, fetch the repository's issues.

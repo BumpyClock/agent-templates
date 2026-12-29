@@ -1,5 +1,19 @@
 pstack skill adaptations
 
+Local consolidation, 2026-12-29
+
+principles/references/module-design.md adapts the former engineering
+codebase-design skill, DEEPENING.md, and DESIGN-IT-TWICE.md. See
+../engineering/attribution.txt for Matt Pocock's source and MIT notice.
+
+The principles skill replaces the 24 standalone principle skills. Its index
+retains the decision rules. Diagnosis combines Attack the Premise and Fix
+Root Causes. Measurement adapts Explain the Number. Testing adapts Test
+Behavior, Not Implementation and includes the conditional test-first loop.
+Programming and the shared instructions own general engineering defaults.
+Local edits to architect and the playbooks retire standalone skill references.
+The upstream sources, license, and original import paths remain recorded below.
+
 Current upstream review, 2026-11-07
 
 Source: https://github.com/cursor/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills

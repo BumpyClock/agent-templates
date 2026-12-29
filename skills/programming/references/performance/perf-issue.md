@@ -16,7 +16,7 @@ For diagnosis without a fix, use [runtime forensics](runtime-forensics.md) or [t
    Report the run count, central estimate, and dispersion.
    This step ends with a reproducible baseline or an explicit measurement blocker.
 3. Explain the dominant cost with source evidence and a relevant profile, trace, or query plan.
-   Use [Fix Root Causes](../../../pstack/principle-fix-root-causes/SKILL.md) to distinguish plausible mechanisms.
+   Distinguish plausible mechanisms.
    Select a strategy below only when the evidence supports its signal.
    This step ends with a supported mechanism and a prediction that a focused change can test.
 4. Apply the smallest authorized change that addresses the supported mechanism.
