@@ -1,5 +1,5 @@
 interface:
   display_name: "Autonomous delivery"
-  short_description: "Orchestrate workers to deliver verified outcomes"
+  short_description: "Deliver and verify substantial work within scope"
 policy:
   allow_implicit_invocation: false
