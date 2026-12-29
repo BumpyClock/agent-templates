@@ -32,11 +32,14 @@ Use supported alternatives when they preserve project scope and semantics.
 
 ## Assess the current configuration
 
-1. Read relevant existing security decisions and identify the requested targets and configurations.
-2. Determine compiled languages. Include Objective-C++ when `.mm` files or project language overrides select it; filenames alone are not authoritative.
-3. Collect evaluated settings, explicit overrides, and source locations using [Reading build settings](references/reading-build-settings.md). Reuse this evidence until the project or relevant configuration changes.
-4. Classify targets using the product-type and platform lists in [Enhanced Security](references/enhanced-security.md) and [library distribution](references/universal-binaries-for-libraries.md). Skip aggregate targets. Distinguish supported executables, build-settings-only targets, libraries, and unsupported targets.
-5. Compare applicable settings with the [settings reference](references/security-settings-reference.md). Distinguish inherited defaults, explicit disabled values, and already configured protections.
+Base findings on the requested targets and configurations, existing security decisions, and languages actually compiled.
+For example, Objective-C++ can come from `.mm` files or language overrides.
+
+The product type and platform determine which protections apply. See [Enhanced Security](references/enhanced-security.md) and [library distribution](references/universal-binaries-for-libraries.md).
+Exclude aggregate targets. Distinguish supported executables, build-settings-only targets, libraries, and unsupported targets.
+
+Compare [evaluated settings and their sources](references/reading-build-settings.md) with the [settings reference](references/security-settings-reference.md).
+Distinguish inherited defaults, explicit overrides, disabled settings, and protections already in effect.
 
 For supported executable targets, inspect the resolved entitlements and distinguish complete, partial, disabled, and missing-file states.
 Libraries do not receive executable entitlements. DriverKit support is build-settings-only.

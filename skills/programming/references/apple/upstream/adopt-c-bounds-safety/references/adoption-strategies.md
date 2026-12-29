@@ -73,14 +73,13 @@ int find_zero(int *__counted_by(count) elements, size_t count) {
 Annotation changes can affect callers as well as definitions. Follow diagnostics through the affected interfaces.
 Keep unavoidable `__unsafe_forge_*` conversions at the boundary with non-adopted code rather than propagating unsafe pointers internally.
 
-### 0. Code research
+### Scope of adoption
 
 Identify public headers, their implementations, and dependent callers.
 Use the call graph to choose an adoption order when it reduces repeated annotation changes.
-For a larger migration, track files as adopted, pending, or explicitly skipped using the existing task mechanism.
-There is no required agent count or per-file task hierarchy.
+For a larger migration, distinguish adopted, pending, and skipped files so partial coverage is visible.
 
-### 1. Headers First
+### Shared header contracts
 
 Annotate shared interfaces before their adopting implementation files so dependent code sees a consistent contract.
 Include function parameters, returns, struct fields, and globals that are in scope.
@@ -107,10 +106,10 @@ Preserve explicit buffer annotations rather than relying on the implicit single-
 
 For a public API that still needs `__unsafe_indexable`, record its signature, implementing file, and the reason bounds cannot be expressed.
 Use [Safe Wrappers for Public APIs](common-patterns-and-pitfalls.md#safe-wrappers-for-public-apis) for a compatible replacement.
-Apply wrappers in the full-adoption refinement step, or within separately authorized source work for header-only adoption.
+Wrapper definitions belong to full adoption or separately authorized source work for header-only adoption.
 An internal-only signature can usually be changed with its callers instead of retaining a public compatibility shim.
 
-### 2. Create a Validation File
+### Header validation
 
 Compile a translation unit that includes the adopted headers with `-fbounds-safety`.
 Reuse an existing check if it establishes that contract; otherwise use a focused validation `.c` file.
@@ -119,15 +118,11 @@ Keep a persistent validation file only when it belongs in the requested delivera
 
 For header-only work, continue with [Header-Only Adoption](#header-only-adoption), not the full-adoption enablement steps.
 
-### 3. Enable Per-File in Implementation
+### Implementation coverage
 
-Enable the flag one implementation file at a time in the selected order.
-
-1. Add the per-file flag and fix supported compiler diagnostics. `-ferror-limit=0` can expose all diagnostics when useful.
-2. Exercise relevant runtime behavior with the project's existing tests or another focused check. A successful compile cannot rule out runtime bounds traps.
-3. Correct bounds violations using [runtime debugging](runtime-debugging.md), then continue to the next file when the affected contract is supported.
-
-Find existing test commands from repository guidance rather than requiring the user to supply them.
+Per-file flags isolate adoption to the intended implementation files. Resolve relevant compiler diagnostics; `-ferror-limit=0` can expose them together.
+A successful compile cannot rule out runtime bounds traps. Verify affected behavior with existing tests or a focused runtime check.
+Use [runtime debugging](runtime-debugging.md) to diagnose observed violations.
 If runtime evidence is unavailable, report that limit and do not claim runtime safety. Ask only when missing information or a consequential risk decision blocks further work.
 
 #### Handling a compiler crash
@@ -162,13 +157,13 @@ Record skipped files and the reason. If partial adoption changes the agreed targ
 For an in-progress file, restore only the changes from this attempt that cannot be kept coherently, including its enablement flag when necessary.
 Preserve pre-existing edits and useful compatible annotations. Ask if ownership or the intended retained state is unclear; do not reset the whole file by default.
 
-### 4. Switch to target-level enablement
+### Target-level enablement
 
 Only when every implementation file in the target has adopted the flag, replace per-file flags with the target-wide setting.
 Use [build settings](build-settings.md) for the supported configuration.
 Make the flag transition coherently and verify the resulting configuration.
 
-### 5.1 Safe Wrapper retrofits
+### Safe wrappers for full adoption
 
 Apply recorded public-API wrappers using the [shared pattern](common-patterns-and-pitfalls.md#safe-wrappers-for-public-apis).
 Switch internal callers to the safe entry point and keep legacy shims for supported external consumers.
@@ -196,10 +191,10 @@ Keep performance work within the requested scope and preserve the same bounds gu
 ## Header-Only Adoption
 
 Use for public interfaces consumed by adopting clients when the library implementation remains outside `-fbounds-safety`.
-Follow [Headers First](#1-headers-first) and [header validation](#2-create-a-validation-file).
+The [shared header contracts](#shared-header-contracts) and [header validation](#header-validation) still apply.
 Do not enable the flag on implementation files or rewrite their callers as an incidental part of this mode.
 
-### 3. Safe Wrapper retrofits (if any captured)
+### Optional wrapper definitions
 
 Adding wrapper definitions changes implementation files and needs authorization beyond a header-only request.
 If that source work is already explicitly included, proceed without a redundant approval; otherwise explain the candidates and ask.
@@ -213,7 +208,7 @@ For authorized wrappers:
 - Do not add forge calls to the non-adopting legacy implementation merely for symmetry.
 - Check compilation and the changed wrapper behavior using relevant existing evidence.
 
-### 4. Header-only adoption complete
+### Header-only completion
 
 Report the annotated interface and validation result.
 Adopting clients gain compiler information and call-site bounds checks; non-adopting clients retain the flag-off interface.

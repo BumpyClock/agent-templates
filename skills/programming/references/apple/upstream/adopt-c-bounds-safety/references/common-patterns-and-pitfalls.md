@@ -132,11 +132,11 @@ This pattern applies to **public APIs** (declared in shipped headers, consumed b
 - A constant `__counted_by(N)` *appears* to fit but the actual access is bounded by a dynamic quantity — see [Constant Bounds on Externally-Counted Pointers](#constant-bounds-on-externally-counted-pointers) above
 - `__unsafe_indexable` is otherwise the only option
 
-Create a bounds-safe internal implementation and reduce the public function to a thin shim:
+When implementation changes are authorized, move the logic into a bounds-safe function and retain the public API for compatibility:
 
 1. Move all implementation logic into a new internal safe function
 2. The original public function becomes a thin shim that delegates to the safe version
-3. Internal callers call the safe function directly — never the legacy shim. *(Skip in header-only adoption.)*
+3. Migrate internal callers in files adopting `-fbounds-safety` to the safe function. Leave callers unchanged for header-only adoption.
 4. Mark the legacy function's **declaration** with `__ptrcheck_unavailable_r(safe_function_name)` — this makes it unavailable in `-fbounds-safety` builds while keeping it available for non-adopted callers. The attribute only needs to be on the declaration, not the definition.
 
 **Example:**
@@ -162,7 +162,7 @@ Result *Union(const Map *A, const Map *B,
 }
 ```
 
-Internal callers use the safe version directly, never the legacy wrapper:
+An internal caller in an adopted file calls `UnionSafe` directly:
 
 ```c
 void MergeColorMaps(const Map *A, const Map *B,
@@ -173,7 +173,7 @@ void MergeColorMaps(const Map *A, const Map *B,
 }
 ```
 
-**Header-only variant.** When the Safe Wrapper is being applied as part of *header-only* adoption, the implementation file is **not** compiled with `-fbounds-safety`. Three adjustments to the shape above:
+**Header-only variant.** A header-only request does not authorize adding wrapper definitions. If that work is separately authorized, the implementation still compiles without `-fbounds-safety`. Adjust the example as follows:
 
 - **Drop the forge in the legacy shim.** With the flag off in the impl, `__unsafe_indexable` and `__counted_by(...)` are both just plain pointers — passing the legacy parameter directly to the `*Safe` variant compiles cleanly. Add a forge **only** if the file is later switched to full adoption.
 - **Keep the annotations on the Safe variant's *definition*** so it matches the header declaration verbatim. Per [language-overview.md](language-overview.md) `ptrcheck.h` expands the annotations to empty when the flag is off, so they are inert at the impl's compile site — but they are required for redeclaration consistency and they keep the signature ready for full adoption later.
@@ -191,12 +191,9 @@ Result *Union(const Map *A, const Map *B,
 
 The `UnionSafe` definition is unchanged from the full-adoption example.
 
-- No `__unsafe_forge_*` calls should be needed to satisfy the safe function's parameter and return types — the forge belongs in the legacy wrapper, not at internal call sites
-- Internal code must **never** call the legacy wrapper — always call the safe version directly
-- The legacy wrapper exists purely for API/ABI backwards compatibility
-- Forward-declare safe functions as `static` only if needed for ordering (e.g., mutual recursion between related safe functions)
+Keep any necessary `__unsafe_forge_*` calls in the legacy wrapper, not at internal call sites.
+Forward-declare safe functions as `static` only if needed for ordering (e.g., mutual recursion between related safe functions).
 
-Full adoption migrates internal callers; header-only wrapper work leaves those callers unchanged and requires the corresponding source-edit scope.
 For partial adoption, compilation does not establish caller migration in non-adopting translation units.
 
 ### Calling Non-Adopted Libraries

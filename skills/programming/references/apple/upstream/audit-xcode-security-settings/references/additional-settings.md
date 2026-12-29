@@ -23,6 +23,7 @@ Additional diagnostic settings that can find more issues but may also produce fa
 - `CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES`
 - `CLANG_WARN_OBJC_REPEATED_USE_OF_WEAK = YES`
 
-## Procedure
+## Applicability
 
-Enable relevant settings based on languages used in the project. Record decisions in the decision document.
+Only settings for languages used by the target apply. An audit reports recommendations.
+Enabling settings or writing a decision record requires authorization for that work.

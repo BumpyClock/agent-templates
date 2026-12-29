@@ -4,17 +4,14 @@ Use when the requested work includes a persistent security decision record.
 Follow the repository's documentation location and format; use `xcode-security-settings.md` only when establishing a new record is in scope.
 An audit-only request does not require creating this file or adding it to the Xcode project.
 
-## Step 1: Locate or Create the File
+## Location and project membership
 
 Use the existing decision record or the path agreed for this task.
 Choose a write mechanism that preserves the intended project membership. `XcodeWrite` registers a new file in the project as well as writing it, so use it only when that registration is wanted.
 
-1. If a record exists, preserve its organization.
-2. Otherwise, create it at the authorized path using the structure below when no repository template applies.
+## Decision history
 
-## Step 2: Merge Decisions
-
-If an existing document was found, its content is already known. Preserve all user-added content, custom notes, and section organization.
+Preserve existing organization, user content, and custom notes. For a new record, prefer the repository template over the example below.
 
 For each setting considered in this run:
 
@@ -29,9 +26,7 @@ Sections:
 - **Disabled settings** — settings the team decided not to adopt. Always include rationale explaining why.
 - **Deferred** — settings considered but not yet enabled. Always include rationale explaining what would need to change.
 
-## Step 3: Write the File
-
-Write through the mechanism selected above and report the actual path and changes.
+Report the actual path and changes.
 
 ## Document Structure
 

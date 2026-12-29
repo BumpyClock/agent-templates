@@ -63,14 +63,14 @@ Clang-tidy-integrated checks that are part of the clang static analyzer; they fi
 
 ### Entitlements
 
-These are managed per-target in each target's `.entitlements` file. See `enhanced-security.md` Part B for full details.
+See [Enhanced Security](enhanced-security.md#part-b--entitlements) for shared files and the scope of authorized edits.
 
 **Required (always add when enabling Enhanced Security):**
 
 - [`com.apple.security.hardened-process`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process) = `<true/>` — main toggle for runtime protections
 - [`com.apple.security.hardened-process.enhanced-security-version-string`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.enhanced-security-version-string) = `"2"` — selects v2 protections
 
-**Default-ON (add when missing):**
+**Default-ON (add missing keys only during authorized enablement):**
 
 - [`com.apple.security.hardened-process.hardened-heap`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.hardened-heap) — adds type-isolation buckets to the allocator at runtime; most effective with the cascaded `CLANG_ENABLE_C_TYPED_ALLOCATOR_SUPPORT` / `CLANG_ENABLE_CPLUSPLUS_TYPED_ALLOCATOR_SUPPORT` build settings (Memory Safety)
 - [`com.apple.security.hardened-process.dyld-ro`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.dyld-ro) — marks dyld state read-only (Runtime Protections)

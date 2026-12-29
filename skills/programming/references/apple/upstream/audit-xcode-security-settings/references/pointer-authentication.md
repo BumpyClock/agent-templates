@@ -64,7 +64,9 @@ For binary SPM dependencies (XCFrameworks), the XCFramework must include an arm6
 
 ## Library and Framework Authors
 
-Pointer authentication is **highly recommended** for libraries and frameworks distributed to other developers (e.g. a Swift Package, CocoaPod, or `.xcframework`). Enabling it already builds a **universal binary** — `arm64e` is appended alongside `arm64`, so the artifact contains both slices and consumers pick whichever matches their own build. For a distributed target, just make sure the shipped (Release) configuration builds the full arch list (`ONLY_ACTIVE_ARCH = NO`); optionally pin `ARCHS = "arm64 arm64e"` at target level as belt-and-suspenders to keep both slices independent of the pointer-authentication cascade. Do not disable pointer authentication on the library to avoid the larger artifact; the size increase is the accepted tradeoff for control-flow integrity in shipped library code, and only one slice is loaded at runtime. See `universal-binaries-for-libraries.md` for the full recipe, qualifying product types, and XCFramework guidance.
+For distributed libraries and frameworks, preserve the project's `ARCHS` policy. Do not pin a fixed list to duplicate the build system's `arm64e` expansion.
+Check that the distribution configuration builds all supported architectures (`ONLY_ACTIVE_ARCH = NO`).
+Verify the actual slices for each SDK using the [library distribution guide](universal-binaries-for-libraries.md).
 
 ## Platform Availability
 

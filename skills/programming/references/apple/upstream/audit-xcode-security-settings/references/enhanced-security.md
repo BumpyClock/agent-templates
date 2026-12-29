@@ -45,14 +45,15 @@ Ideally, both should be set at project level. The apply path:
 
 ## Part B — Entitlements
 
-All keys live in the target's `.entitlements` file. Each supported target has its own; the audit walks every one.
+Resolve `CODE_SIGN_ENTITLEMENTS` for each supported target and configuration. Multiple targets can share a file.
+Before editing a shared file, confirm the change is authorized for every affected target and configuration.
 
 Required when the capability is enabled:
 
 - [`com.apple.security.hardened-process`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process) `= <true/>` — the main toggle. Without this, the runtime protections below are inert.
 - [`com.apple.security.hardened-process.enhanced-security-version-string`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.enhanced-security-version-string) `= "2"` — selects v2 protections.
 
-Default-ON sub-options (the audit adds these when missing):
+Default-ON sub-options (report missing keys during an audit; add them only for authorized enablement):
 
 - [`com.apple.security.hardened-process.hardened-heap`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.hardened-heap) — Memory Safety category. Adds extra type-isolation buckets to the allocator at runtime, regardless of compiler settings. Most effective in combination with the cascaded `CLANG_ENABLE_C_TYPED_ALLOCATOR_SUPPORT` / `CLANG_ENABLE_CPLUSPLUS_TYPED_ALLOCATOR_SUPPORT` build settings, which communicate type information from the compiler to the allocator.
 - [`com.apple.security.hardened-process.dyld-ro`](doc://com.apple.documentation/documentation/BundleResources/Entitlements/com.apple.security.hardened-process.dyld-ro) — Runtime Protections. Marks dyld state read-only.
